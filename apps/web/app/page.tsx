@@ -1,78 +1,14 @@
-import type { ReactNode } from "react";
-import { Bars } from "@repo/ui/loaders/bars";
-import { Dots } from "@repo/ui/loaders/dots";
-import { Orbit } from "@repo/ui/loaders/orbit";
-import { Pulse } from "@repo/ui/loaders/pulse";
 import { Spinner } from "@repo/ui/loaders/spinner";
+import { catalog } from "./catalog";
+import { LoaderBrowser } from "./loader-browser";
 import styles from "./page.module.css";
+import { standaloneLoader } from "./standalone";
 
-const specimens: {
-  id: string;
-  plate?: string;
-  index: string;
-  name: string;
-  use: string;
-  snippet: string;
-  graphic: ReactNode;
-}[] = [
-  {
-    id: "spinner",
-    plate: styles.spinner,
-    index: "01",
-    name: "Spinner",
-    use: "For a button.",
-    snippet: `import { Spinner } from "@repo/ui/loaders/spinner";
+const sources = Object.fromEntries(
+  catalog.map((item) => [item.id, standaloneLoader(item.fileName)]),
+);
 
-<Spinner size={20} />`,
-    graphic: <Spinner size={120} label="Loading" />,
-  },
-  {
-    id: "dots",
-    plate: styles.dots,
-    index: "02",
-    name: "Dots",
-    use: "For an inline status.",
-    snippet: `import { Dots } from "@repo/ui/loaders/dots";
-
-<Dots size={18} label="Saving" />`,
-    graphic: <Dots size={64} label="Saving" />,
-  },
-  {
-    id: "bars",
-    plate: styles.bars,
-    index: "03",
-    name: "Bars",
-    use: "For a page wait.",
-    snippet: `import { Bars } from "@repo/ui/loaders/bars";
-
-<Bars size={32} speed={0.9} />`,
-    graphic: <Bars size={56} speed={0.9} label="Loading" />,
-  },
-  {
-    id: "pulse",
-    plate: styles.pulse,
-    index: "04",
-    name: "Pulse",
-    use: "For a soft wait.",
-    snippet: `import { Pulse } from "@repo/ui/loaders/pulse";
-
-<Pulse size={36} />`,
-    graphic: <Pulse size={96} label="Loading" />,
-  },
-  {
-    id: "orbit",
-    plate: styles.orbit,
-    index: "05",
-    name: "Orbit",
-    use: "For a pending action.",
-    snippet: `import { Orbit } from "@repo/ui/loaders/orbit";
-
-<Orbit size={28} label="Working" />`,
-    graphic: <Orbit size={112} label="Working" />,
-  },
-];
-
-const exampleSnippet = `import { Spinner } from "@repo/ui/loaders/spinner";
+const exampleSnippet = `import { Spinner } from "./spinner";
 
 export function SaveButton() {
   return (
@@ -83,21 +19,18 @@ export function SaveButton() {
   );
 }`;
 
-const importSnippet = `import { Spinner } from "@repo/ui/loaders/spinner";
-import { Dots } from "@repo/ui/loaders/dots";
-import { Bars } from "@repo/ui/loaders/bars";
-import { Pulse } from "@repo/ui/loaders/pulse";
-import { Orbit } from "@repo/ui/loaders/orbit";`;
-
 export default function Home() {
   return (
     <div>
       <header className={styles.header}>
         <div className={`${styles.shell} ${styles.nav}`}>
           <a className={styles.wordmark} href="#top">
-            Laoding
+            Loading
           </a>
-          <nav aria-label="Primary">
+          <nav className={styles.navLinks} aria-label="Primary">
+            <a className={styles.navLink} href="#use">
+              How to use
+            </a>
             <a className={styles.navLink} href="#catalog">
               View loaders
             </a>
@@ -115,16 +48,34 @@ export default function Home() {
                 Nothing else.
               </h1>
               <p className={styles.subtext}>
-                Five React loaders you copy as source. Color follows the text
-                around them.
+                Paste one component file into your app, then import it from
+                that file.
               </p>
-              <a className={styles.cta} href="#catalog">
-                View loaders
-              </a>
+              <div className={styles.actions}>
+                <a className={styles.cta} href="#catalog">
+                  View loaders
+                </a>
+                <a className={styles.secondary} href="#use">
+                  How to use
+                </a>
+              </div>
             </div>
             <figure className={styles.heroFigure}>
-              <Spinner size={200} label="Loading" />
+              <Spinner size={112} label="Loading" />
             </figure>
+          </div>
+        </section>
+
+        <section className={styles.usage} id="use" aria-labelledby="usage-title">
+          <div className={styles.shell}>
+            <h2 id="usage-title" className={styles.sectionTitle}>
+              How to use
+            </h2>
+            <p className={styles.lede}>
+              Choose a loader, then press the black button that says click to
+              copy. Paste that file into your project and use the import next
+              to it.
+            </p>
           </div>
         </section>
 
@@ -135,32 +86,15 @@ export default function Home() {
         >
           <div className={styles.shell}>
             <h2 id="catalog-title" className={styles.sectionTitle}>
-              Five loaders
+              Loaders
             </h2>
-            <div className={styles.sheet}>
-              {specimens.map((item) => (
-                <article
-                  key={item.id}
-                  className={`${styles.specimen ?? ""} ${item.plate ?? ""}`}
-                >
-                  <p className={styles.index}>{item.index}</p>
-                  <div className={styles.stage}>{item.graphic}</div>
-                  <div className={styles.meta}>
-                    <h3 className={styles.name}>{item.name}</h3>
-                    <p className={styles.use}>{item.use}</p>
-                  </div>
-                  <pre className={styles.code}>
-                    <code>{item.snippet}</code>
-                  </pre>
-                </article>
-              ))}
-            </div>
+            <LoaderBrowser sources={sources} />
           </div>
         </section>
 
-        <section className={styles.usage} aria-labelledby="usage-title">
+        <section className={styles.usage} aria-labelledby="props-title">
           <div className={styles.shell}>
-            <h2 id="usage-title" className={styles.sectionTitle}>
+            <h2 id="props-title" className={styles.sectionTitle}>
               Shared props
             </h2>
             <p className={styles.lede}>
@@ -226,21 +160,16 @@ export default function Home() {
               </pre>
             </div>
 
-            <p className={styles.note}>
-              Copy the file into your app, or import it in this repo. Laoding
-              is not an npm package.
-            </p>
-            <pre className={styles.imports}>
-              <code>{importSnippet}</code>
-            </pre>
           </div>
         </section>
       </main>
 
       <footer className={styles.footer}>
         <div className={`${styles.shell} ${styles.footerInner}`}>
-          <p className={styles.wordmark}>Laoding</p>
-          <p className={styles.footerLine}>A catalog of five React loaders.</p>
+          <p className={styles.wordmark}>Loading</p>
+          <p className={styles.footerLine}>
+            Paste the component file, then import it.
+          </p>
         </div>
       </footer>
     </div>

@@ -1,5 +1,5 @@
 .shell {
-  width: min(1120px, calc(100% - 2.5rem));
+  width: min(1440px, calc(100% - 4rem));
   margin-inline: auto;
 }
 
@@ -32,6 +32,13 @@
   white-space: nowrap;
 }
 
+.navLinks {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  flex-wrap: nowrap;
+}
+
 .navLink {
   color: var(--accent);
   font-size: 0.9375rem;
@@ -43,18 +50,16 @@
 }
 
 .hero {
-  min-height: calc(100dvh - var(--nav-h));
-  display: flex;
-  flex-direction: column;
+  display: block;
 }
 
 .heroGrid {
   flex: 1;
   display: grid;
   align-content: start;
-  gap: 2.75rem;
-  padding-top: 1.75rem;
-  padding-bottom: 2.5rem;
+  gap: 1.5rem;
+  padding-top: 1.5rem;
+  padding-bottom: 0.25rem;
 }
 
 .heroCopy {
@@ -63,7 +68,7 @@
 }
 
 .headline {
-  font-size: clamp(2.5rem, 4.2vw, 3.5rem);
+  font-size: clamp(2.25rem, 3.6vw, 3rem);
   font-weight: 500;
   letter-spacing: -0.045em;
   line-height: 1.12;
@@ -78,12 +83,19 @@
   line-height: 1.45;
 }
 
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1.35rem;
+}
+
 .cta {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   height: 44px;
-  margin-top: 1.75rem;
   padding: 0 1.15rem;
   background: var(--ink);
   color: var(--paper);
@@ -96,7 +108,25 @@
   width: fit-content;
 }
 
-.cta:active {
+.secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  padding: 0 1.05rem;
+  border: 1px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  border-radius: 0;
+}
+
+.cta:active,
+.secondary:active {
   transform: translateY(1px);
 }
 
@@ -105,11 +135,11 @@
   display: grid;
   place-items: start;
   color: var(--ink);
-  min-height: 8rem;
+  min-height: 0;
 }
 
 .section {
-  padding: 4.5rem 0 0.5rem;
+  padding: 2.25rem 0 0.25rem;
 }
 
 .sectionTitle {
@@ -120,37 +150,142 @@
   margin-bottom: 1.5rem;
 }
 
-.sheet {
-  border-top: 1px solid var(--line);
-}
-
-.specimen {
+.browser {
   display: grid;
-  grid-template-areas:
-    "index"
-    "stage"
-    "meta"
-    "code";
-  gap: 0.85rem 1.5rem;
-  min-width: 0;
-  padding: 1.6rem 0 1.45rem;
-  border-bottom: 1px solid var(--line);
+  gap: 1rem;
 }
 
-.specimen .index {
-  grid-area: index;
+.toolbar {
+  display: grid;
+  gap: 0.65rem;
+  position: sticky;
+  top: var(--nav-h);
+  z-index: 1;
+  padding: 0.75rem 0;
+  background: var(--paper);
 }
 
-.specimen .stage {
-  grid-area: stage;
+.searchHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
 }
 
-.specimen .meta {
-  grid-area: meta;
+.searchHead label {
+  font-size: 0.9375rem;
 }
 
-.specimen .code {
-  grid-area: code;
+.searchHead p {
+  margin: 0;
+  color: var(--muted);
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 0.8125rem;
+}
+
+.toolbar input {
+  width: 100%;
+  height: 44px;
+  padding: 0 0.75rem;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+}
+
+.letters {
+  display: flex;
+  gap: 0.1rem;
+  overflow-x: auto;
+}
+
+.letter {
+  flex: 0 0 auto;
+  width: 1.6rem;
+  height: 1.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--accent);
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.letter:disabled {
+  color: rgb(22 22 22 / 32%);
+  cursor: default;
+}
+
+.tileGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 0.65rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  order: 2;
+}
+
+.tile {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 0.55rem;
+  width: 100%;
+  min-height: 6.5rem;
+  padding: 0.85rem 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.tile[aria-pressed="true"] {
+  border-color: var(--accent);
+}
+
+.tileName {
+  font-size: 0.875rem;
+  line-height: 1.2;
+}
+
+.detail {
+  display: grid;
+  justify-items: start;
+  gap: 0.7rem;
+  align-content: start;
+  order: 1;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+
+.empty {
+  margin: 0;
+  color: var(--muted);
+}
+
+.copyButton {
+  appearance: none;
+  width: 100%;
+  min-height: 44px;
+  height: auto;
+  padding: 0.7rem 0.85rem;
+  border: 0;
+  border-radius: 0;
+  background: var(--ink);
+  color: var(--paper);
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.3;
+  text-align: left;
+  cursor: pointer;
 }
 
 .index {
@@ -164,7 +299,7 @@
 .stage {
   display: grid;
   place-items: center;
-  min-height: 9.5rem;
+  min-height: 7rem;
   color: var(--ink);
 }
 
@@ -198,14 +333,42 @@
 }
 
 .usage {
-  padding: 4.75rem 0 4.5rem;
+  padding: 2rem 0 2.25rem;
 }
 
 .lede {
-  max-width: 62ch;
-  color: var(--muted);
+  max-width: 68ch;
+  color: var(--ink);
   font-size: 1.0625rem;
   line-height: 1.5;
+}
+
+.files {
+  display: grid;
+  gap: 0.85rem;
+  margin-top: 1.15rem;
+}
+
+.file {
+  display: grid;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.path,
+.importLine {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.path {
+  color: var(--ink);
+}
+
+.importLine {
+  color: var(--muted);
 }
 
 .props {
@@ -309,7 +472,7 @@
 
 @media (max-width: 640px) {
   .shell {
-    width: min(1120px, calc(100% - 2rem));
+    width: min(1440px, calc(100% - 2rem));
   }
 
   .code,
@@ -327,18 +490,23 @@
 
 @media (min-width: 800px) {
   .heroGrid {
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-    column-gap: 4rem;
-    align-content: stretch;
-    padding-top: 3.25rem;
-    padding-bottom: 2.75rem;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 3rem;
+    align-items: center;
+    padding-top: 2rem;
+    padding-bottom: 0.5rem;
   }
 
   .heroFigure {
     align-self: center;
     justify-self: end;
-    place-items: end;
-    min-height: 0;
+    place-items: center;
+  }
+
+  .file {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: 1.25rem;
+    align-items: baseline;
   }
 
   .props {
@@ -358,84 +526,35 @@
 }
 
 @media (min-width: 960px) {
-  .sheet {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    border-left: 1px solid var(--line);
+  .browser {
+    grid-template-columns: minmax(0, 1fr) 320px;
+    align-items: start;
   }
 
-  .specimen {
-    border-right: 1px solid var(--line);
-    padding: 1.5rem;
-  }
-
-  .spinner {
+  .toolbar {
     grid-column: 1 / -1;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    grid-template-areas:
-      "index index"
-      "stage stage"
-      "meta code";
-    grid-template-rows: auto 1fr auto;
-    align-items: end;
-    min-height: 28rem;
+    grid-row: 1;
   }
 
-  .spinner .stage {
-    align-self: center;
-    min-height: 14rem;
+  .tileGrid,
+  .detail {
+    order: 0;
   }
 
-  .dots,
-  .bars {
-    grid-template-rows: auto minmax(11rem, 1fr) auto auto;
-    min-height: 26rem;
+  .tileGrid {
+    grid-column: 1;
+    grid-row: 2;
   }
 
-  .dots .stage {
-    align-self: start;
-    padding-top: 1.75rem;
+  .detail {
+    grid-column: 2;
+    grid-row: 2;
+    position: sticky;
+    top: calc(var(--nav-h) + 8.5rem);
   }
 
-  .bars .stage {
-    align-self: end;
-    padding-bottom: 0.5rem;
-  }
-
-  .pulse {
-    grid-column: 1 / -1;
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-    grid-template-areas:
-      "stage index"
-      "stage meta"
-      "stage code";
-    grid-template-rows: auto auto auto;
-    align-content: center;
-    align-items: center;
-    min-height: 22rem;
-  }
-
-  .pulse .code,
-  .orbit .code {
-    align-self: start;
-  }
-
-  .orbit {
-    grid-column: 1 / -1;
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-    grid-template-areas:
-      "index stage"
-      "meta stage"
-      "code stage";
-    grid-template-rows: auto auto auto;
-    align-content: center;
-    align-items: center;
-    min-height: 22rem;
-  }
-
-  .orbit .stage {
-    justify-items: end;
-    padding-right: 6%;
+  .empty {
+    grid-column: 1;
   }
 }
 
@@ -443,10 +562,24 @@
   .cta:hover {
     background: #2a2a2a;
   }
+
+  .tile:hover,
+  .letter:not(:disabled):hover {
+    background: rgb(22 22 22 / 6%);
+  }
+
+  .copyButton:hover {
+    background: #2a2a2a;
+  }
+
+  .secondary:hover {
+    background: rgb(22 22 22 / 6%);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .cta:active {
+  .cta:active,
+  .secondary:active {
     transform: none;
   }
 }

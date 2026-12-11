@@ -12,13 +12,13 @@ const geistMono = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Laoding",
+  title: "Loading",
   description:
     "Five React loaders you copy as source. Color follows the surrounding text.",
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f4f4f1",
+  themeColor: "#b9b8b2",
   colorScheme: "light",
 };
 
