@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
-import { loaderCssVars } from "./css-vars.js";
-import { StyleTag } from "./style-tag.js";
-import { LOADER_DEFAULT_LABEL, type LoaderProps } from "./types.js";
+import { loaderCssVars } from "@repo/ui/shared/css-vars";
+import { StyleTag } from "@repo/ui/shared/style-tag";
+import { LOADER_DEFAULT_LABEL, type LoaderProps } from "@repo/ui/shared/types";
 
 const SHELL_STYLE_ID = "ld-loader-shell";
 

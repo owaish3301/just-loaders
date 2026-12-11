@@ -3,7 +3,7 @@ import {
   LOADER_CSS_VARS,
   LOADER_DEFAULT_COLOR,
   type LoaderProps,
-} from "./types.js";
+} from "@repo/ui/shared/types";
 
 /** Maps loader props to the CSS variables consumed by loader styles. */
 export function loaderCssVars({

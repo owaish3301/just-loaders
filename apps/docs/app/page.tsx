@@ -5,7 +5,7 @@ export default function Home() {
     <div className={styles.page}>
       <main className={styles.main}>
         <h1>laoding-ui</h1>
-        <p>The gallery will list loaders.</p>
+        <p>The loader gallery is the web app.</p>
       </main>
     </div>
   );
