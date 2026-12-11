@@ -1,0 +1,30 @@
+---
+description: Conventions for authoring React loaders in @repo/ui
+globs:
+  - packages/ui/**/*.ts
+  - packages/ui/**/*.tsx
+alwaysApply: false
+---
+
+# Loader library conventions
+
+Author every loader in `packages/ui`. Do not wrap or depend on react-spinners, ldrs, react-loader-spinner, spinny-loader, framer-motion, or motion. Do not copy their SVG or CSS. Geometry and keyframes are original and MIT-friendly. Do not vendor third-party loader markup.
+
+- One React file per loader. Keep animation CSS in that file as a string and inject it with a single `<style id="stable-id">` so multiple instances do not duplicate the CSS. No `.css` or `.module.css` file per loader.
+- Styling-unopinionated. No Tailwind, CSS-in-JS, or design-system package in `packages/ui`. Consumers style the wrapper with `className` and `style`. Default color is `currentColor`, so a parent text color (including Tailwind `text-*` on the parent) is inherited.
+- Shared props on every loader: `size`, `color`, `speed`, `label`, `paused`, `className`, `style`. Props write `--loader-size`, `--loader-color`, and `--loader-speed`. A numeric `size` is pixels; a string is passed through. Forward `className` and `style` onto the root.
+- Prefix class names inside loader CSS with `ld-` so copied files do not collide with the host app.
+- The shared shell owns `role="status"`, a visually hidden label, and `prefers-reduced-motion` (still, or a slow opacity pulse — never an infinite spin that ignores the setting). The graphic itself is `aria-hidden`. Visual loader components stay dumb.
+- Named exports only. Pure SVG/CSS loaders must not add `"use client"` or hooks. Rendering `<style id>` in JSX is the injection method (SSR-safe). Do not inject styles in `useEffect`.
+- `react` and `react-dom` are peer dependencies of the library, not bundled runtime deps. Website apps may use Tailwind later; that must not leak into `packages/ui`.
+
+```tsx
+export function Orbit(props: LoaderProps) {
+  return (
+    <Loader {...props}>
+      <StyleTag id="ld-orbit" css={orbitCss} />
+      <svg className="ld-orbit" viewBox="0 0 24 24" />
+    </Loader>
+  );
+}
+```
