@@ -7,8 +7,8 @@ const BARS_CSS = `
   display: flex;
   align-items: center;
   justify-content: space-between;
-  width: 100%;
-  height: 100%;
+  width: 84%;
+  height: 84%;
 }
 
 .ld-bars__bar {
@@ -18,18 +18,19 @@ const BARS_CSS = `
   background: var(--loader-color);
   transform-origin: center;
   animation: ld-bars-scale calc(var(--loader-speed, 1) * 0.9s) ease-in-out infinite;
+  animation-delay: calc(var(--loader-speed, 1) * -0.36s);
 }
 
 .ld-bars__bar:nth-child(2) {
-  animation-delay: calc(var(--loader-speed, 1) * 0.1s);
+  animation-delay: calc(var(--loader-speed, 1) * -0.24s);
 }
 
 .ld-bars__bar:nth-child(3) {
-  animation-delay: calc(var(--loader-speed, 1) * 0.2s);
+  animation-delay: calc(var(--loader-speed, 1) * -0.12s);
 }
 
 .ld-bars__bar:nth-child(4) {
-  animation-delay: calc(var(--loader-speed, 1) * 0.3s);
+  animation-delay: 0s;
 }
 
 .ld-loader[data-paused="true"] .ld-bars__bar {
@@ -39,6 +40,7 @@ const BARS_CSS = `
 @media (prefers-reduced-motion: reduce) {
   .ld-bars__bar {
     animation: none;
+    opacity: 1;
     transform: scaleY(0.7);
   }
 }
@@ -46,10 +48,12 @@ const BARS_CSS = `
 @keyframes ld-bars-scale {
   0%,
   100% {
-    transform: scaleY(0.35);
+    opacity: 0.45;
+    transform: scaleY(0.38);
   }
 
   50% {
+    opacity: 1;
     transform: scaleY(1);
   }
 }
