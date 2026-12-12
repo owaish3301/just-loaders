@@ -15,19 +15,20 @@ const STEPS_CSS = `
   width: 18%;
   height: 42%;
   background: var(--loader-color);
+  opacity: 0.18;
   animation: ld-steps-on calc(var(--loader-speed, 1) * 1.2s) linear infinite;
 }
 
 .ld-steps__block:nth-child(2) {
-  animation-delay: calc(var(--loader-speed, 1) * 0.3s);
+  animation-delay: calc(var(--loader-speed, 1) * -0.9s);
 }
 
 .ld-steps__block:nth-child(3) {
-  animation-delay: calc(var(--loader-speed, 1) * 0.6s);
+  animation-delay: calc(var(--loader-speed, 1) * -0.6s);
 }
 
 .ld-steps__block:nth-child(4) {
-  animation-delay: calc(var(--loader-speed, 1) * 0.9s);
+  animation-delay: calc(var(--loader-speed, 1) * -0.3s);
 }
 
 .ld-loader[data-paused="true"] .ld-steps__block {
@@ -43,11 +44,11 @@ const STEPS_CSS = `
 
 @keyframes ld-steps-on {
   0%,
-  22% {
+  15% {
     opacity: 1;
   }
 
-  33%,
+  25%,
   100% {
     opacity: 0.18;
   }
