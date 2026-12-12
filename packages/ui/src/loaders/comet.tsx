@@ -43,9 +43,10 @@ export function Comet(props: LoaderProps) {
       <StyleTag id="ld-style-comet" css={COMET_CSS} />
       <svg className="ld-comet" viewBox="0 0 24 24">
         <g className="ld-comet__spin">
-          <circle className="ld-comet__tail" cx="5.5" cy="7.3" r="0.85" opacity="0.28" />
-          <circle className="ld-comet__tail" cx="8.2" cy="4.9" r="1.35" opacity="0.55" />
-          <circle className="ld-comet__head" cx="12" cy="4" r="2.1" />
+          <circle className="ld-comet__tail" cx="5.7" cy="7.07" r="0.7" opacity="0.2" />
+          <circle className="ld-comet__tail" cx="7.41" cy="5.45" r="1.05" opacity="0.4" />
+          <circle className="ld-comet__tail" cx="9.53" cy="4.39" r="1.45" opacity="0.65" />
+          <circle className="ld-comet__head" cx="12" cy="4" r="2" />
         </g>
       </svg>
     </Loader>

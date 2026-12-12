@@ -30,7 +30,7 @@ const CROSS_CSS = `
   width: 16%;
   transform-origin: center;
   animation: ld-cross-y calc(var(--loader-speed, 1) * 0.85s) ease-in-out infinite;
-  animation-delay: calc(var(--loader-speed, 1) * 0.18s);
+  animation-delay: calc(var(--loader-speed, 1) * -0.21s);
 }
 
 .ld-loader[data-paused="true"] .ld-cross__bar {
