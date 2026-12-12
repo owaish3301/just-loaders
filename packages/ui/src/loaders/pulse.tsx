@@ -4,8 +4,8 @@ import { StyleTag } from "@repo/ui/shared/style-tag";
 
 const PULSE_CSS = `
 .ld-pulse {
-  width: 68%;
-  height: 68%;
+  width: 76%;
+  height: 76%;
   border-radius: 50%;
   background: var(--loader-color);
   animation: ld-pulse-beat calc(var(--loader-speed, 1) * 1.2s) ease-in-out infinite;
@@ -17,7 +17,8 @@ const PULSE_CSS = `
 
 @media (prefers-reduced-motion: reduce) {
   .ld-pulse {
-    animation: ld-pulse-still calc(var(--loader-speed, 1) * 2.4s) ease-in-out infinite;
+    animation: none;
+    transform: scale(0.82);
   }
 }
 
@@ -25,23 +26,12 @@ const PULSE_CSS = `
   0%,
   100% {
     opacity: 1;
-    transform: scale(0.72);
+    transform: scale(0.65);
   }
 
   50% {
-    opacity: 0.35;
+    opacity: 0.32;
     transform: scale(1);
-  }
-}
-
-@keyframes ld-pulse-still {
-  0%,
-  100% {
-    opacity: 1;
-  }
-
-  50% {
-    opacity: 0.45;
   }
 }
 `;
