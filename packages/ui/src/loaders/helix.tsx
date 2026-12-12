@@ -9,59 +9,114 @@ const HELIX_CSS = `
   display: block;
 }
 
-.ld-helix__a,
-.ld-helix__b {
-  transform-box: view-box;
-  transform-origin: center;
+.ld-helix__x {
+  animation: ld-helix-x calc(var(--loader-speed, 1) * 1.4s) infinite;
+}
+
+.ld-helix__z {
   fill: var(--loader-color);
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ld-helix-z calc(var(--loader-speed, 1) * 1.4s) infinite;
 }
 
-.ld-helix__a {
-  animation: ld-helix-cw calc(var(--loader-speed, 1) * 1.2s) linear infinite;
-}
+.ld-helix__row:nth-child(1) .ld-helix__a .ld-helix__x { animation-delay: 0s; }
+.ld-helix__row:nth-child(1) .ld-helix__a .ld-helix__z { animation-delay: calc(var(--loader-speed, 1) * -0.35s); }
+.ld-helix__row:nth-child(1) .ld-helix__b .ld-helix__x { animation-delay: calc(var(--loader-speed, 1) * -0.7s); }
+.ld-helix__row:nth-child(1) .ld-helix__b .ld-helix__z { animation-delay: calc(var(--loader-speed, 1) * -1.05s); }
 
-.ld-helix__b {
-  animation: ld-helix-ccw calc(var(--loader-speed, 1) * 1.2s) linear infinite;
-}
+.ld-helix__row:nth-child(2) .ld-helix__a .ld-helix__x { animation-delay: calc(var(--loader-speed, 1) * -0.18s); }
+.ld-helix__row:nth-child(2) .ld-helix__a .ld-helix__z { animation-delay: calc(var(--loader-speed, 1) * -0.53s); }
+.ld-helix__row:nth-child(2) .ld-helix__b .ld-helix__x { animation-delay: calc(var(--loader-speed, 1) * -0.88s); }
+.ld-helix__row:nth-child(2) .ld-helix__b .ld-helix__z { animation-delay: calc(var(--loader-speed, 1) * -1.23s); }
 
-.ld-loader[data-paused="true"] .ld-helix__a,
-.ld-loader[data-paused="true"] .ld-helix__b {
+.ld-helix__row:nth-child(3) .ld-helix__a .ld-helix__x { animation-delay: calc(var(--loader-speed, 1) * -0.36s); }
+.ld-helix__row:nth-child(3) .ld-helix__a .ld-helix__z { animation-delay: calc(var(--loader-speed, 1) * -0.71s); }
+.ld-helix__row:nth-child(3) .ld-helix__b .ld-helix__x { animation-delay: calc(var(--loader-speed, 1) * -1.06s); }
+.ld-helix__row:nth-child(3) .ld-helix__b .ld-helix__z { animation-delay: calc(var(--loader-speed, 1) * -0.01s); }
+
+.ld-helix__row:nth-child(4) .ld-helix__a .ld-helix__x { animation-delay: calc(var(--loader-speed, 1) * -0.54s); }
+.ld-helix__row:nth-child(4) .ld-helix__a .ld-helix__z { animation-delay: calc(var(--loader-speed, 1) * -0.89s); }
+.ld-helix__row:nth-child(4) .ld-helix__b .ld-helix__x { animation-delay: calc(var(--loader-speed, 1) * -1.24s); }
+.ld-helix__row:nth-child(4) .ld-helix__b .ld-helix__z { animation-delay: calc(var(--loader-speed, 1) * -0.19s); }
+
+.ld-helix__row:nth-child(5) .ld-helix__a .ld-helix__x { animation-delay: calc(var(--loader-speed, 1) * -0.72s); }
+.ld-helix__row:nth-child(5) .ld-helix__a .ld-helix__z { animation-delay: calc(var(--loader-speed, 1) * -1.07s); }
+.ld-helix__row:nth-child(5) .ld-helix__b .ld-helix__x { animation-delay: calc(var(--loader-speed, 1) * -0.02s); }
+.ld-helix__row:nth-child(5) .ld-helix__b .ld-helix__z { animation-delay: calc(var(--loader-speed, 1) * -0.37s); }
+
+.ld-loader[data-paused="true"] .ld-helix__x,
+.ld-loader[data-paused="true"] .ld-helix__z {
   animation-play-state: paused;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ld-helix__a,
-  .ld-helix__b {
+  .ld-helix__x,
+  .ld-helix__z {
     animation: none;
   }
+
+  .ld-helix__row:nth-child(1) .ld-helix__a .ld-helix__x { transform: translateX(5.5px); }
+  .ld-helix__row:nth-child(1) .ld-helix__b .ld-helix__x { transform: translateX(-5.5px); }
+  .ld-helix__row:nth-child(2) .ld-helix__a .ld-helix__x { transform: translateX(3px); }
+  .ld-helix__row:nth-child(2) .ld-helix__b .ld-helix__x { transform: translateX(-3px); }
+  .ld-helix__row:nth-child(3) .ld-helix__b .ld-helix__z { opacity: 0.3; transform: scale(0.6); }
+  .ld-helix__row:nth-child(4) .ld-helix__a .ld-helix__x { transform: translateX(-3px); }
+  .ld-helix__row:nth-child(4) .ld-helix__b .ld-helix__x { transform: translateX(3px); }
+  .ld-helix__row:nth-child(5) .ld-helix__a .ld-helix__x { transform: translateX(-5.5px); }
+  .ld-helix__row:nth-child(5) .ld-helix__b .ld-helix__x { transform: translateX(5.5px); }
 }
 
-@keyframes ld-helix-cw {
-  to {
-    transform: rotate(360deg);
+@keyframes ld-helix-x {
+  0%,
+  100% {
+    transform: translateX(5.5px);
+    animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1);
+  }
+
+  50% {
+    transform: translateX(-5.5px);
+    animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1);
   }
 }
 
-@keyframes ld-helix-ccw {
-  to {
-    transform: rotate(-360deg);
+@keyframes ld-helix-z {
+  0%,
+  100% {
+    transform: scale(1.12);
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1);
+  }
+
+  50% {
+    transform: scale(0.55);
+    opacity: 0.25;
+    animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1);
   }
 }
 `;
+
+const HELIX_ROWS = [4.5, 8.25, 12, 15.75, 19.5] as const;
 
 export function Helix(props: LoaderProps) {
   return (
     <Loader {...props}>
       <StyleTag id="ld-style-helix" css={HELIX_CSS} />
       <svg className="ld-helix" viewBox="0 0 24 24">
-        <g className="ld-helix__a">
-          <circle cx="12" cy="4.5" r="1.8" />
-          <circle cx="12" cy="19.5" r="1.8" />
-        </g>
-        <g className="ld-helix__b">
-          <circle cx="4.5" cy="12" r="1.4" />
-          <circle cx="19.5" cy="12" r="1.4" />
-        </g>
+        {HELIX_ROWS.map((cy) => (
+          <g key={cy} className="ld-helix__row">
+            <g className="ld-helix__a">
+              <g className="ld-helix__x">
+                <circle className="ld-helix__z" cx="12" cy={cy} r="1.45" />
+              </g>
+            </g>
+            <g className="ld-helix__b">
+              <g className="ld-helix__x">
+                <circle className="ld-helix__z" cx="12" cy={cy} r="1.45" />
+              </g>
+            </g>
+          </g>
+        ))}
       </svg>
     </Loader>
   );
