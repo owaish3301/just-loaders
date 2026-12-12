@@ -40,26 +40,24 @@
 }
 
 .navLink {
-  color: var(--accent);
+  color: var(--ink);
   font-size: 0.9375rem;
   line-height: 1;
-  text-decoration: underline;
-  text-underline-offset: 0.22em;
-  text-decoration-thickness: 1px;
+  text-decoration: none;
   white-space: nowrap;
 }
 
 .hero {
   display: block;
+  border-bottom: 1px solid var(--line);
 }
 
 .heroGrid {
-  flex: 1;
   display: grid;
   align-content: start;
-  gap: 1.5rem;
-  padding-top: 1.5rem;
-  padding-bottom: 0.25rem;
+  gap: 2rem;
+  padding-top: 2rem;
+  padding-bottom: 2.25rem;
 }
 
 .heroCopy {
@@ -67,20 +65,29 @@
   max-width: 38rem;
 }
 
+.heroKicker {
+  margin-bottom: 0.9rem;
+  color: var(--accent);
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
 .headline {
-  font-size: clamp(2.25rem, 3.6vw, 3rem);
+  font-size: clamp(2.5rem, 4.2vw, 3.5rem);
   font-weight: 500;
   letter-spacing: -0.045em;
-  line-height: 1.12;
+  line-height: 1.06;
   max-width: 12ch;
 }
 
 .subtext {
-  margin-top: 1.1rem;
-  max-width: 34ch;
+  margin-top: 1.15rem;
+  max-width: 38ch;
   color: var(--muted);
   font-size: 1.0625rem;
-  line-height: 1.45;
+  line-height: 1.5;
 }
 
 .actions {
@@ -88,7 +95,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 0.75rem;
-  margin-top: 1.35rem;
+  margin-top: 1.5rem;
 }
 
 .cta {
@@ -96,7 +103,7 @@
   align-items: center;
   justify-content: center;
   height: 44px;
-  padding: 0 1.15rem;
+  padding: 0 1.2rem;
   background: var(--ink);
   color: var(--paper);
   font-size: 0.9375rem;
@@ -108,38 +115,84 @@
   width: fit-content;
 }
 
-.secondary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  height: 44px;
-  padding: 0 1.05rem;
-  border: 1px solid var(--ink);
-  background: transparent;
-  color: var(--ink);
-  font-size: 0.9375rem;
-  font-weight: 500;
-  line-height: 1;
-  text-decoration: none;
-  white-space: nowrap;
-  border-radius: 0;
-}
-
-.cta:active,
-.secondary:active {
+.cta:active {
   transform: translateY(1px);
 }
 
-.heroFigure {
-  margin: 0;
+.heroSpecimen {
   display: grid;
-  place-items: start;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  border: 1px solid var(--line);
+  background: var(--line);
+}
+
+.specimenCell {
+  appearance: none;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 0.65rem;
+  min-height: 7.5rem;
+  padding: 1rem 0.75rem;
+  border: 0;
+  border-radius: 0;
+  background: var(--paper);
   color: var(--ink);
-  min-height: 0;
+  font: inherit;
+  cursor: pointer;
+}
+
+.specimenLabel {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.stepsGrid {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stepCard {
+  display: grid;
+  gap: 0.45rem;
+  align-content: start;
+  padding: 1rem;
+  border: 1px solid var(--line);
+}
+
+.stepNum {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 0.75rem;
+  color: var(--accent);
+}
+
+.stepTitle {
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.stepText {
+  color: var(--muted);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+.stepText code {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 0.8125rem;
+  color: var(--ink);
 }
 
 .section {
-  padding: 2.25rem 0 0.25rem;
+  padding: 2.5rem 0 0.25rem;
+  border-top: 1px solid var(--line);
 }
 
 .sectionTitle {
@@ -654,19 +707,14 @@
 
 @media (min-width: 800px) {
   .heroGrid {
-    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr) minmax(260px, 340px);
     column-gap: 3rem;
     align-items: center;
-    padding-top: 2rem;
-    padding-bottom: 0.5rem;
+    padding-top: 3rem;
+    padding-bottom: 2.75rem;
   }
 
-  .heroFigure {
-    align-self: center;
-    justify-self: end;
-    place-items: center;
-  }
-
+  .stepsGrid,
   .props {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1.25rem;
@@ -713,6 +761,13 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
+  .navLink:hover {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 0.22em;
+    text-decoration-thickness: 1px;
+  }
+
   .cta:hover {
     background: #2a2a2a;
   }
@@ -725,20 +780,22 @@
     background: rgb(22 22 22 / 6%);
   }
 
+  .specimenCell:hover {
+    background: #dad9d3;
+  }
+
   .copyButton:not([data-copied="true"]):hover,
   .demoButton[aria-pressed="true"]:hover {
     background: #2a2a2a;
   }
 
-  .secondary:hover,
   .demoButton[aria-pressed="false"]:hover {
     background: rgb(22 22 22 / 6%);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .cta:active,
-  .secondary:active {
+  .cta:active {
     transform: none;
   }
 

@@ -60,6 +60,19 @@ export function LoaderBrowser({ sources }: { sources: Record<string, string> }) 
     if (param && sortedCatalog.some((item) => item.id === param)) {
       setSelectedId(param);
     }
+
+    function onSelect(event: Event) {
+      const id = (event as CustomEvent<string>).detail;
+      if (sortedCatalog.some((item) => item.id === id)) {
+        setSelectedId(id);
+        const url = new URL(window.location.href);
+        url.searchParams.set("loader", id);
+        window.history.replaceState(null, "", url.toString());
+      }
+    }
+
+    window.addEventListener("ld-select-loader", onSelect);
+    return () => window.removeEventListener("ld-select-loader", onSelect);
   }, [sortedCatalog]);
 
   const items = useMemo(() => {

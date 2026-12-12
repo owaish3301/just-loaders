@@ -1,6 +1,6 @@
-import { Spinner } from "@repo/ui/loaders/spinner";
 import { ButtonDemo } from "./button-demo";
 import { catalog } from "./catalog";
+import { HeroSpecimen } from "./hero-specimen";
 import { LoaderBrowser } from "./loader-browser";
 import styles from "./page.module.css";
 import { standaloneLoader } from "./standalone";
@@ -22,7 +22,10 @@ export default function Home() {
               How to use
             </a>
             <a className={styles.navLink} href="#catalog">
-              View loaders
+              Loaders
+            </a>
+            <a className={styles.navLink} href="#props">
+              Props
             </a>
           </nav>
         </div>
@@ -32,27 +35,25 @@ export default function Home() {
         <section className={styles.hero} aria-labelledby="hero-title">
           <div className={`${styles.shell} ${styles.heroGrid}`}>
             <div className={styles.heroCopy}>
+              <p className={styles.heroKicker}>
+                {catalog.length} React + SVG loaders · Zero dependencies
+              </p>
               <h1 id="hero-title" className={styles.headline}>
                 Loaders.
                 <br />
                 Nothing else.
               </h1>
               <p className={styles.subtext}>
-                Paste one component file into your app, then import it from
-                that file.
+                Self-contained React components you copy as a single file.
+                Color inherits automatically from surrounding text.
               </p>
               <div className={styles.actions}>
                 <a className={styles.cta} href="#catalog">
-                  View loaders
-                </a>
-                <a className={styles.secondary} href="#use">
-                  How to use
+                  Browse {catalog.length} loaders
                 </a>
               </div>
             </div>
-            <figure className={styles.heroFigure}>
-              <Spinner size={112} label="Loading" />
-            </figure>
+            <HeroSpecimen />
           </div>
         </section>
 
@@ -61,11 +62,33 @@ export default function Home() {
             <h2 id="usage-title" className={styles.sectionTitle}>
               How to use
             </h2>
-            <p className={styles.lede}>
-              Pick a loader, test its size, speed, and color in the preview,
-              then copy the standalone file straight into your project. Zero
-              packages to install.
-            </p>
+            <ol className={styles.stepsGrid}>
+              <li className={styles.stepCard}>
+                <span className={styles.stepNum}>01</span>
+                <h3 className={styles.stepTitle}>Pick &amp; preview</h3>
+                <p className={styles.stepText}>
+                  Choose a loader and test size, speed, color, and light or dark
+                  backgrounds right in the inspector.
+                </p>
+              </li>
+              <li className={styles.stepCard}>
+                <span className={styles.stepNum}>02</span>
+                <h3 className={styles.stepTitle}>Copy one file</h3>
+                <p className={styles.stepText}>
+                  Copy the standalone <code>.tsx</code> file into your project.
+                  Animation CSS, props, and accessible markup come bundled.
+                </p>
+              </li>
+              <li className={styles.stepCard}>
+                <span className={styles.stepNum}>03</span>
+                <h3 className={styles.stepTitle}>Import &amp; ship</h3>
+                <p className={styles.stepText}>
+                  Render it inline or in a button—pass <code>size</code>,{" "}
+                  <code>color</code>, <code>speed</code>, or{" "}
+                  <code>paused</code> whenever needed.
+                </p>
+              </li>
+            </ol>
           </div>
         </section>
 
