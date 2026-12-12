@@ -1,26 +1,39 @@
 import type { ComponentType } from "react";
 import { Atom } from "@repo/ui/loaders/atom";
 import { Bars } from "@repo/ui/loaders/bars";
+import { Bike } from "@repo/ui/loaders/bike";
 import { Bloom } from "@repo/ui/loaders/bloom";
 import { Bounce } from "@repo/ui/loaders/bounce";
+import { Cat } from "@repo/ui/loaders/cat";
+import { Chomp } from "@repo/ui/loaders/chomp";
+import { Clock } from "@repo/ui/loaders/clock";
+import { Coffee } from "@repo/ui/loaders/coffee";
 import { Comet } from "@repo/ui/loaders/comet";
 import { Cross } from "@repo/ui/loaders/cross";
 import { Dash } from "@repo/ui/loaders/dash";
 import { Dots } from "@repo/ui/loaders/dots";
+import { DualRing } from "@repo/ui/loaders/dual-ring";
 import { Flip } from "@repo/ui/loaders/flip";
+import { Ghost } from "@repo/ui/loaders/ghost";
 import { Grid } from "@repo/ui/loaders/grid";
 import { Helix } from "@repo/ui/loaders/helix";
+import { Hourglass } from "@repo/ui/loaders/hourglass";
 import { Ladder } from "@repo/ui/loaders/ladder";
 import { Loop } from "@repo/ui/loaders/loop";
 import { Orbit } from "@repo/ui/loaders/orbit";
 import { Pixels } from "@repo/ui/loaders/pixels";
 import { Pulse } from "@repo/ui/loaders/pulse";
+import { Ring } from "@repo/ui/loaders/ring";
 import { Ripple } from "@repo/ui/loaders/ripple";
+import { Rocket } from "@repo/ui/loaders/rocket";
+import { Skeleton } from "@repo/ui/loaders/skeleton";
 import { Spinner } from "@repo/ui/loaders/spinner";
+import { Spokes } from "@repo/ui/loaders/spokes";
 import { Square } from "@repo/ui/loaders/square";
 import { Steps } from "@repo/ui/loaders/steps";
 import { Sweep } from "@repo/ui/loaders/sweep";
 import { Triangle } from "@repo/ui/loaders/triangle";
+import { Typing } from "@repo/ui/loaders/typing";
 import { Wave } from "@repo/ui/loaders/wave";
 import { Zigzag } from "@repo/ui/loaders/zigzag";
 import type { LoaderProps } from "@repo/ui/shared/types";
@@ -275,5 +288,135 @@ export const catalog: CatalogEntry[] = [
 
 <Zigzag size={32} />`,
     Component: Zigzag,
+  },
+  {
+    id: "clock",
+    name: "Clock",
+    fileName: "clock.tsx",
+    use: "For a timed process.",
+    snippet: `import { Clock } from "./clock";
+
+<Clock size={24} />`,
+    Component: Clock,
+  },
+  {
+    id: "dual-ring",
+    name: "DualRing",
+    fileName: "dual-ring.tsx",
+    use: "For a fetch.",
+    snippet: `import { DualRing } from "./dual-ring";
+
+<DualRing size={24} />`,
+    Component: DualRing,
+  },
+  {
+    id: "ring",
+    name: "Ring",
+    fileName: "ring.tsx",
+    use: "For a primary load.",
+    snippet: `import { Ring } from "./ring";
+
+<Ring size={24} />`,
+    Component: Ring,
+  },
+  {
+    id: "skeleton",
+    name: "Skeleton",
+    fileName: "skeleton.tsx",
+    use: "For content placeholders.",
+    snippet: `import { Skeleton } from "./skeleton";
+
+<Skeleton size={32} />`,
+    Component: Skeleton,
+  },
+  {
+    id: "spokes",
+    name: "Spokes",
+    fileName: "spokes.tsx",
+    use: "For a system wait.",
+    snippet: `import { Spokes } from "./spokes";
+
+<Spokes size={24} />`,
+    Component: Spokes,
+  },
+  {
+    id: "typing",
+    name: "Typing",
+    fileName: "typing.tsx",
+    use: "For chat or AI replies.",
+    snippet: `import { Typing } from "./typing";
+
+<Typing size={24} label="Typing" />`,
+    Component: Typing,
+  },
+  {
+    id: "chomp",
+    name: "Chomp",
+    fileName: "chomp.tsx",
+    use: "For a playful wait.",
+    snippet: `import { Chomp } from "./chomp";
+
+<Chomp size={28} />`,
+    Component: Chomp,
+  },
+  {
+    id: "bike",
+    name: "Bike",
+    fileName: "bike.tsx",
+    use: "For a journey.",
+    snippet: `import { Bike } from "./bike";
+
+<Bike size={28} />`,
+    Component: Bike,
+  },
+  {
+    id: "cat",
+    name: "Cat",
+    fileName: "cat.tsx",
+    use: "For a quiet wait.",
+    snippet: `import { Cat } from "./cat";
+
+<Cat size={28} />`,
+    Component: Cat,
+  },
+  {
+    id: "coffee",
+    name: "Coffee",
+    fileName: "coffee.tsx",
+    use: "For a longer build.",
+    snippet: `import { Coffee } from "./coffee";
+
+<Coffee size={28} />`,
+    Component: Coffee,
+  },
+  {
+    id: "ghost",
+    name: "Ghost",
+    fileName: "ghost.tsx",
+    use: "For a spooky wait.",
+    snippet: `import { Ghost } from "./ghost";
+
+<Ghost size={28} />`,
+    Component: Ghost,
+  },
+  {
+    id: "hourglass",
+    name: "Hourglass",
+    fileName: "hourglass.tsx",
+    use: "For a countdown.",
+    snippet: `import { Hourglass } from "./hourglass";
+
+<Hourglass size={24} />`,
+    Component: Hourglass,
+  },
+  {
+    id: "rocket",
+    name: "Rocket",
+    fileName: "rocket.tsx",
+    use: "For a launch or deploy.",
+    snippet: `import { Rocket } from "./rocket";
+
+<Rocket size={28} />`,
+    Component: Rocket,
   },
 ];
