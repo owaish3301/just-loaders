@@ -22,7 +22,7 @@ const LOOP_CSS = `
 }
 
 .ld-loop__line {
-  stroke-dasharray: 16 84;
+  stroke-dasharray: 22 78;
   animation: ld-loop-run calc(var(--loader-speed, 1) * 1.3s) linear infinite;
 }
 
@@ -44,20 +44,16 @@ const LOOP_CSS = `
 }
 `;
 
+const LOOP_PATH =
+  "M24 12 C24 12 18 4 12 4 C4 4 4 20 12 20 C18 20 24 12 24 12 C24 12 30 4 36 4 C44 4 44 20 36 20 C30 20 24 12 24 12 Z";
+
 export function Loop(props: LoaderProps) {
   return (
     <Loader {...props}>
       <StyleTag id="ld-style-loop" css={LOOP_CSS} />
       <svg className="ld-loop" viewBox="0 0 48 24">
-        <path
-          className="ld-loop__track"
-          d="M24 12 C24 12 18 4 12 4 C4 4 4 20 12 20 C18 20 24 12 24 12 C24 12 30 4 36 4 C44 4 44 20 36 20 C30 20 24 12 24 12"
-        />
-        <path
-          className="ld-loop__line"
-          pathLength={100}
-          d="M24 12 C24 12 18 4 12 4 C4 4 4 20 12 20 C18 20 24 12 24 12 C24 12 30 4 36 4 C44 4 44 20 36 20 C30 20 24 12 24 12"
-        />
+        <path className="ld-loop__track" d={LOOP_PATH} />
+        <path className="ld-loop__line" pathLength={100} d={LOOP_PATH} />
       </svg>
     </Loader>
   );
