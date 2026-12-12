@@ -7,7 +7,7 @@ const SQUARE_CSS = `
   width: 100%;
   height: 100%;
   display: block;
-  animation: ld-square-turn calc(var(--loader-speed, 1) * 1.1s) linear infinite;
+  animation: ld-square-turn calc(var(--loader-speed, 1) * 0.85s) cubic-bezier(0.55, 0, 0.45, 1) infinite;
 }
 
 .ld-square__shape {
@@ -27,8 +27,17 @@ const SQUARE_CSS = `
 }
 
 @keyframes ld-square-turn {
-  to {
-    transform: rotate(360deg);
+  0% {
+    transform: rotate(0deg) scale(1);
+  }
+
+  32% {
+    transform: rotate(45deg) scale(0.86);
+  }
+
+  65%,
+  100% {
+    transform: rotate(90deg) scale(1);
   }
 }
 `;
