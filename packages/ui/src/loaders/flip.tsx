@@ -9,14 +9,14 @@ const FLIP_CSS = `
   justify-content: center;
   width: 100%;
   height: 100%;
-  perspective: 80px;
+  perspective: calc(var(--loader-size, 1em) * 2.8);
 }
 
 .ld-flip__card {
-  width: 46%;
-  height: 46%;
+  width: 54%;
+  height: 54%;
   background: var(--loader-color);
-  animation: ld-flip-turn calc(var(--loader-speed, 1) * 1s) ease-in-out infinite;
+  animation: ld-flip-turn calc(var(--loader-speed, 1) * 1.2s) ease-in-out infinite;
 }
 
 .ld-loader[data-paused="true"] .ld-flip__card {
@@ -31,15 +31,15 @@ const FLIP_CSS = `
 
 @keyframes ld-flip-turn {
   0% {
-    transform: scaleX(1);
+    transform: rotateX(0deg) rotateY(0deg);
   }
 
   50% {
-    transform: scaleX(0.08);
+    transform: rotateX(0deg) rotateY(180deg);
   }
 
   100% {
-    transform: scaleX(1);
+    transform: rotateX(180deg) rotateY(180deg);
   }
 }
 `;
