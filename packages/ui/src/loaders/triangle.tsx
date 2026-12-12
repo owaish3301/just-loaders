@@ -15,24 +15,27 @@ const TRIANGLE_CSS = `
   height: 22%;
   border-radius: 50%;
   background: var(--loader-color);
+  opacity: 0.2;
+  transform: scale(0.75);
   animation: ld-triangle-blink calc(var(--loader-speed, 1) * 1.05s) ease-in-out infinite;
 }
 
 .ld-triangle__dot:nth-child(1) {
   left: 39%;
-  top: 6%;
+  top: 12%;
+  animation-delay: calc(var(--loader-speed, 1) * -0.7s);
 }
 
 .ld-triangle__dot:nth-child(2) {
   left: 10%;
-  bottom: 8%;
-  animation-delay: calc(var(--loader-speed, 1) * 0.18s);
+  bottom: 13%;
+  animation-delay: 0s;
 }
 
 .ld-triangle__dot:nth-child(3) {
   right: 10%;
-  bottom: 8%;
-  animation-delay: calc(var(--loader-speed, 1) * 0.36s);
+  bottom: 13%;
+  animation-delay: calc(var(--loader-speed, 1) * -0.35s);
 }
 
 .ld-loader[data-paused="true"] .ld-triangle__dot {
@@ -43,6 +46,7 @@ const TRIANGLE_CSS = `
   .ld-triangle__dot {
     animation: none;
     opacity: 0.75;
+    transform: none;
   }
 }
 
