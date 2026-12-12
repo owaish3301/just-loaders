@@ -12,7 +12,7 @@ const geistMono = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Loading",
+  title: "Just Loaders",
   description:
     "React loaders you copy as source. Color follows the surrounding text.",
 };

@@ -25,7 +25,7 @@ export default function Home() {
       <header className={styles.header}>
         <div className={`${styles.shell} ${styles.nav}`}>
           <a className={styles.wordmark} href="#top">
-            Loading
+            Just Loaders
           </a>
           <nav className={styles.navLinks} aria-label="Primary">
             <a className={styles.navLink} href="#use">
@@ -166,7 +166,7 @@ export default function Home() {
 
       <footer className={styles.footer}>
         <div className={`${styles.shell} ${styles.footerInner}`}>
-          <p className={styles.wordmark}>Loading</p>
+          <p className={styles.wordmark}>Just Loaders</p>
           <p className={styles.footerLine}>
             Paste the component file, then import it.
           </p>
