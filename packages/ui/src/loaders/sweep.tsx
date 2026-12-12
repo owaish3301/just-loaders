@@ -9,8 +9,8 @@ const SWEEP_CSS = `
   border-radius: 50%;
   background: conic-gradient(
     from 0deg,
-    transparent 0deg 250deg,
-    var(--loader-color) 330deg,
+    transparent 0deg 210deg,
+    var(--loader-color) 355deg,
     transparent 360deg
   );
   -webkit-mask: radial-gradient(farthest-side, transparent 56%, #000 58%);
