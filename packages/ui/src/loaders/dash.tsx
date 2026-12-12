@@ -27,7 +27,7 @@ const DASH_CSS = `
   position: absolute;
   left: 0;
   width: 38%;
-  animation: ld-dash-run calc(var(--loader-speed, 1) * 1s) cubic-bezier(0.35, 0.1, 0.65, 0.9) infinite;
+  animation: ld-dash-run calc(1s / var(--loader-speed, 1)) cubic-bezier(0.35, 0.1, 0.65, 0.9) infinite;
 }
 
 .ld-loader[data-paused="true"] .ld-dash__bar {

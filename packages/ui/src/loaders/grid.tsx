@@ -13,17 +13,17 @@ const GRID_CSS = `
 
 .ld-grid__cell {
   background: var(--loader-color);
-  animation: ld-grid-blink calc(var(--loader-speed, 1) * 1.35s) ease-in-out infinite;
+  animation: ld-grid-blink calc(1.35s / var(--loader-speed, 1)) ease-in-out infinite;
 }
 
-.ld-grid__cell:nth-child(1) { animation-delay: calc(var(--loader-speed, 1) * -1.2s); }
-.ld-grid__cell:nth-child(2) { animation-delay: calc(var(--loader-speed, 1) * -1.05s); }
-.ld-grid__cell:nth-child(3) { animation-delay: calc(var(--loader-speed, 1) * -0.9s); }
-.ld-grid__cell:nth-child(6) { animation-delay: calc(var(--loader-speed, 1) * -0.75s); }
-.ld-grid__cell:nth-child(5) { animation-delay: calc(var(--loader-speed, 1) * -0.6s); }
-.ld-grid__cell:nth-child(4) { animation-delay: calc(var(--loader-speed, 1) * -0.45s); }
-.ld-grid__cell:nth-child(7) { animation-delay: calc(var(--loader-speed, 1) * -0.3s); }
-.ld-grid__cell:nth-child(8) { animation-delay: calc(var(--loader-speed, 1) * -0.15s); }
+.ld-grid__cell:nth-child(1) { animation-delay: calc(-1.2s / var(--loader-speed, 1)); }
+.ld-grid__cell:nth-child(2) { animation-delay: calc(-1.05s / var(--loader-speed, 1)); }
+.ld-grid__cell:nth-child(3) { animation-delay: calc(-0.9s / var(--loader-speed, 1)); }
+.ld-grid__cell:nth-child(6) { animation-delay: calc(-0.75s / var(--loader-speed, 1)); }
+.ld-grid__cell:nth-child(5) { animation-delay: calc(-0.6s / var(--loader-speed, 1)); }
+.ld-grid__cell:nth-child(4) { animation-delay: calc(-0.45s / var(--loader-speed, 1)); }
+.ld-grid__cell:nth-child(7) { animation-delay: calc(-0.3s / var(--loader-speed, 1)); }
+.ld-grid__cell:nth-child(8) { animation-delay: calc(-0.15s / var(--loader-speed, 1)); }
 .ld-grid__cell:nth-child(9) { animation-delay: 0s; }
 
 .ld-loader[data-paused="true"] .ld-grid__cell {

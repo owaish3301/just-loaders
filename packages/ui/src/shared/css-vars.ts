@@ -21,7 +21,7 @@ export function loaderCssVars({
 
   if (speed !== undefined) {
     vars[LOADER_CSS_VARS.speed] =
-      typeof speed === "number" ? String(speed) : speed;
+      typeof speed === "number" ? String(Math.max(0.05, speed)) : speed;
   }
 
   // An explicit color also sets `color` so SVG `currentColor` matches the variable.

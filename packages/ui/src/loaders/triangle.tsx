@@ -17,13 +17,13 @@ const TRIANGLE_CSS = `
   background: var(--loader-color);
   opacity: 0.2;
   transform: scale(0.75);
-  animation: ld-triangle-blink calc(var(--loader-speed, 1) * 1.05s) ease-in-out infinite;
+  animation: ld-triangle-blink calc(1.05s / var(--loader-speed, 1)) ease-in-out infinite;
 }
 
 .ld-triangle__dot:nth-child(1) {
   left: 39%;
   top: 12%;
-  animation-delay: calc(var(--loader-speed, 1) * -0.7s);
+  animation-delay: calc(-0.7s / var(--loader-speed, 1));
 }
 
 .ld-triangle__dot:nth-child(2) {
@@ -35,7 +35,7 @@ const TRIANGLE_CSS = `
 .ld-triangle__dot:nth-child(3) {
   right: 10%;
   bottom: 13%;
-  animation-delay: calc(var(--loader-speed, 1) * -0.35s);
+  animation-delay: calc(-0.35s / var(--loader-speed, 1));
 }
 
 .ld-loader[data-paused="true"] .ld-triangle__dot {

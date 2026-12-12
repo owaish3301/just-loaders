@@ -16,19 +16,19 @@ const STEPS_CSS = `
   height: 42%;
   background: var(--loader-color);
   opacity: 0.18;
-  animation: ld-steps-on calc(var(--loader-speed, 1) * 1.2s) linear infinite;
+  animation: ld-steps-on calc(1.2s / var(--loader-speed, 1)) linear infinite;
 }
 
 .ld-steps__block:nth-child(2) {
-  animation-delay: calc(var(--loader-speed, 1) * -0.9s);
+  animation-delay: calc(-0.9s / var(--loader-speed, 1));
 }
 
 .ld-steps__block:nth-child(3) {
-  animation-delay: calc(var(--loader-speed, 1) * -0.6s);
+  animation-delay: calc(-0.6s / var(--loader-speed, 1));
 }
 
 .ld-steps__block:nth-child(4) {
-  animation-delay: calc(var(--loader-speed, 1) * -0.3s);
+  animation-delay: calc(-0.3s / var(--loader-speed, 1));
 }
 
 .ld-loader[data-paused="true"] .ld-steps__block {

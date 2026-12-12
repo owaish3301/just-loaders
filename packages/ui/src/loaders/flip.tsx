@@ -16,7 +16,7 @@ const FLIP_CSS = `
   width: 54%;
   height: 54%;
   background: var(--loader-color);
-  animation: ld-flip-turn calc(var(--loader-speed, 1) * 1.2s) ease-in-out infinite;
+  animation: ld-flip-turn calc(1.2s / var(--loader-speed, 1)) ease-in-out infinite;
 }
 
 .ld-loader[data-paused="true"] .ld-flip__card {

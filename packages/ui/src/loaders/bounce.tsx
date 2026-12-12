@@ -18,7 +18,7 @@ const BOUNCE_CSS = `
   height: 8%;
   border-radius: 50%;
   background: var(--loader-color);
-  animation: ld-bounce-shadow calc(var(--loader-speed, 1) * 0.75s) infinite;
+  animation: ld-bounce-shadow calc(0.75s / var(--loader-speed, 1)) infinite;
 }
 
 .ld-bounce__ball {
@@ -29,7 +29,7 @@ const BOUNCE_CSS = `
   border-radius: 50%;
   background: var(--loader-color);
   transform-origin: bottom center;
-  animation: ld-bounce-drop calc(var(--loader-speed, 1) * 0.75s) infinite;
+  animation: ld-bounce-drop calc(0.75s / var(--loader-speed, 1)) infinite;
 }
 
 .ld-loader[data-paused="true"] .ld-bounce__ball,

@@ -15,16 +15,16 @@ const LADDER_CSS = `
   height: 14%;
   background: var(--loader-color);
   transform-origin: left center;
-  animation: ld-ladder-grow calc(var(--loader-speed, 1) * 1s) ease-in-out infinite;
-  animation-delay: calc(var(--loader-speed, 1) * -0.36s);
+  animation: ld-ladder-grow calc(1s / var(--loader-speed, 1)) ease-in-out infinite;
+  animation-delay: calc(-0.36s / var(--loader-speed, 1));
 }
 
 .ld-ladder__rung:nth-child(2) {
-  animation-delay: calc(var(--loader-speed, 1) * -0.24s);
+  animation-delay: calc(-0.24s / var(--loader-speed, 1));
 }
 
 .ld-ladder__rung:nth-child(3) {
-  animation-delay: calc(var(--loader-speed, 1) * -0.12s);
+  animation-delay: calc(-0.12s / var(--loader-speed, 1));
 }
 
 .ld-ladder__rung:nth-child(4) {

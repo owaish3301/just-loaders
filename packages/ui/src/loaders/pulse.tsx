@@ -8,7 +8,7 @@ const PULSE_CSS = `
   height: 76%;
   border-radius: 50%;
   background: var(--loader-color);
-  animation: ld-pulse-beat calc(var(--loader-speed, 1) * 1.2s) ease-in-out infinite;
+  animation: ld-pulse-beat calc(1.2s / var(--loader-speed, 1)) ease-in-out infinite;
 }
 
 .ld-loader[data-paused="true"] .ld-pulse {

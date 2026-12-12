@@ -7,7 +7,7 @@ const SPINNER_CSS = `
   width: 100%;
   height: 100%;
   display: block;
-  animation: ld-spinner-spin calc(var(--loader-speed, 1) * 0.8s) linear infinite;
+  animation: ld-spinner-spin calc(0.8s / var(--loader-speed, 1)) linear infinite;
 }
 
 .ld-spinner__arc {

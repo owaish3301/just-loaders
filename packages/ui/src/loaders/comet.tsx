@@ -16,7 +16,7 @@ const COMET_CSS = `
 }
 
 .ld-comet__spin {
-  animation: ld-comet-turn calc(var(--loader-speed, 1) * 1.6s) cubic-bezier(0.55, 0.05, 0.35, 1) infinite;
+  animation: ld-comet-turn calc(1.6s / var(--loader-speed, 1)) cubic-bezier(0.55, 0.05, 0.35, 1) infinite;
 }
 
 .ld-comet__head,
@@ -25,7 +25,7 @@ const COMET_CSS = `
 }
 
 .ld-comet__tail {
-  animation: ld-comet-lag calc(var(--loader-speed, 1) * 1.6s) ease-in-out infinite;
+  animation: ld-comet-lag calc(1.6s / var(--loader-speed, 1)) ease-in-out infinite;
 }
 
 .ld-comet__tail:nth-child(1) { --ld-lag: -60deg; }

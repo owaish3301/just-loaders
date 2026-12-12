@@ -10,40 +10,40 @@ const HELIX_CSS = `
 }
 
 .ld-helix__x {
-  animation: ld-helix-x calc(var(--loader-speed, 1) * 1.4s) infinite;
+  animation: ld-helix-x calc(1.4s / var(--loader-speed, 1)) infinite;
 }
 
 .ld-helix__z {
   fill: var(--loader-color);
   transform-box: fill-box;
   transform-origin: center;
-  animation: ld-helix-z calc(var(--loader-speed, 1) * 1.4s) infinite;
+  animation: ld-helix-z calc(1.4s / var(--loader-speed, 1)) infinite;
 }
 
 .ld-helix__row:nth-child(1) .ld-helix__a .ld-helix__x { animation-delay: 0s; }
-.ld-helix__row:nth-child(1) .ld-helix__a .ld-helix__z { animation-delay: calc(var(--loader-speed, 1) * -0.35s); }
-.ld-helix__row:nth-child(1) .ld-helix__b .ld-helix__x { animation-delay: calc(var(--loader-speed, 1) * -0.7s); }
-.ld-helix__row:nth-child(1) .ld-helix__b .ld-helix__z { animation-delay: calc(var(--loader-speed, 1) * -1.05s); }
+.ld-helix__row:nth-child(1) .ld-helix__a .ld-helix__z { animation-delay: calc(-0.35s / var(--loader-speed, 1)); }
+.ld-helix__row:nth-child(1) .ld-helix__b .ld-helix__x { animation-delay: calc(-0.7s / var(--loader-speed, 1)); }
+.ld-helix__row:nth-child(1) .ld-helix__b .ld-helix__z { animation-delay: calc(-1.05s / var(--loader-speed, 1)); }
 
-.ld-helix__row:nth-child(2) .ld-helix__a .ld-helix__x { animation-delay: calc(var(--loader-speed, 1) * -0.18s); }
-.ld-helix__row:nth-child(2) .ld-helix__a .ld-helix__z { animation-delay: calc(var(--loader-speed, 1) * -0.53s); }
-.ld-helix__row:nth-child(2) .ld-helix__b .ld-helix__x { animation-delay: calc(var(--loader-speed, 1) * -0.88s); }
-.ld-helix__row:nth-child(2) .ld-helix__b .ld-helix__z { animation-delay: calc(var(--loader-speed, 1) * -1.23s); }
+.ld-helix__row:nth-child(2) .ld-helix__a .ld-helix__x { animation-delay: calc(-0.18s / var(--loader-speed, 1)); }
+.ld-helix__row:nth-child(2) .ld-helix__a .ld-helix__z { animation-delay: calc(-0.53s / var(--loader-speed, 1)); }
+.ld-helix__row:nth-child(2) .ld-helix__b .ld-helix__x { animation-delay: calc(-0.88s / var(--loader-speed, 1)); }
+.ld-helix__row:nth-child(2) .ld-helix__b .ld-helix__z { animation-delay: calc(-1.23s / var(--loader-speed, 1)); }
 
-.ld-helix__row:nth-child(3) .ld-helix__a .ld-helix__x { animation-delay: calc(var(--loader-speed, 1) * -0.36s); }
-.ld-helix__row:nth-child(3) .ld-helix__a .ld-helix__z { animation-delay: calc(var(--loader-speed, 1) * -0.71s); }
-.ld-helix__row:nth-child(3) .ld-helix__b .ld-helix__x { animation-delay: calc(var(--loader-speed, 1) * -1.06s); }
-.ld-helix__row:nth-child(3) .ld-helix__b .ld-helix__z { animation-delay: calc(var(--loader-speed, 1) * -0.01s); }
+.ld-helix__row:nth-child(3) .ld-helix__a .ld-helix__x { animation-delay: calc(-0.36s / var(--loader-speed, 1)); }
+.ld-helix__row:nth-child(3) .ld-helix__a .ld-helix__z { animation-delay: calc(-0.71s / var(--loader-speed, 1)); }
+.ld-helix__row:nth-child(3) .ld-helix__b .ld-helix__x { animation-delay: calc(-1.06s / var(--loader-speed, 1)); }
+.ld-helix__row:nth-child(3) .ld-helix__b .ld-helix__z { animation-delay: calc(-0.01s / var(--loader-speed, 1)); }
 
-.ld-helix__row:nth-child(4) .ld-helix__a .ld-helix__x { animation-delay: calc(var(--loader-speed, 1) * -0.54s); }
-.ld-helix__row:nth-child(4) .ld-helix__a .ld-helix__z { animation-delay: calc(var(--loader-speed, 1) * -0.89s); }
-.ld-helix__row:nth-child(4) .ld-helix__b .ld-helix__x { animation-delay: calc(var(--loader-speed, 1) * -1.24s); }
-.ld-helix__row:nth-child(4) .ld-helix__b .ld-helix__z { animation-delay: calc(var(--loader-speed, 1) * -0.19s); }
+.ld-helix__row:nth-child(4) .ld-helix__a .ld-helix__x { animation-delay: calc(-0.54s / var(--loader-speed, 1)); }
+.ld-helix__row:nth-child(4) .ld-helix__a .ld-helix__z { animation-delay: calc(-0.89s / var(--loader-speed, 1)); }
+.ld-helix__row:nth-child(4) .ld-helix__b .ld-helix__x { animation-delay: calc(-1.24s / var(--loader-speed, 1)); }
+.ld-helix__row:nth-child(4) .ld-helix__b .ld-helix__z { animation-delay: calc(-0.19s / var(--loader-speed, 1)); }
 
-.ld-helix__row:nth-child(5) .ld-helix__a .ld-helix__x { animation-delay: calc(var(--loader-speed, 1) * -0.72s); }
-.ld-helix__row:nth-child(5) .ld-helix__a .ld-helix__z { animation-delay: calc(var(--loader-speed, 1) * -1.07s); }
-.ld-helix__row:nth-child(5) .ld-helix__b .ld-helix__x { animation-delay: calc(var(--loader-speed, 1) * -0.02s); }
-.ld-helix__row:nth-child(5) .ld-helix__b .ld-helix__z { animation-delay: calc(var(--loader-speed, 1) * -0.37s); }
+.ld-helix__row:nth-child(5) .ld-helix__a .ld-helix__x { animation-delay: calc(-0.72s / var(--loader-speed, 1)); }
+.ld-helix__row:nth-child(5) .ld-helix__a .ld-helix__z { animation-delay: calc(-1.07s / var(--loader-speed, 1)); }
+.ld-helix__row:nth-child(5) .ld-helix__b .ld-helix__x { animation-delay: calc(-0.02s / var(--loader-speed, 1)); }
+.ld-helix__row:nth-child(5) .ld-helix__b .ld-helix__z { animation-delay: calc(-0.37s / var(--loader-speed, 1)); }
 
 .ld-loader[data-paused="true"] .ld-helix__x,
 .ld-loader[data-paused="true"] .ld-helix__z {

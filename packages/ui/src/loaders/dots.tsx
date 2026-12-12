@@ -16,12 +16,12 @@ const DOTS_CSS = `
   height: 22%;
   border-radius: 50%;
   background: var(--loader-color);
-  animation: ld-dots-pulse calc(var(--loader-speed, 1) * 1s) ease-in-out infinite;
-  animation-delay: calc(var(--loader-speed, 1) * -0.32s);
+  animation: ld-dots-pulse calc(1s / var(--loader-speed, 1)) ease-in-out infinite;
+  animation-delay: calc(-0.32s / var(--loader-speed, 1));
 }
 
 .ld-dots__dot:nth-child(2) {
-  animation-delay: calc(var(--loader-speed, 1) * -0.16s);
+  animation-delay: calc(-0.16s / var(--loader-speed, 1));
 }
 
 .ld-dots__dot:nth-child(3) {

@@ -22,28 +22,28 @@ const ATOM_CSS = `
 }
 
 .ld-atom__x {
-  animation: ld-atom-x calc(var(--loader-speed, 1) * 1.6s) infinite;
+  animation: ld-atom-x calc(1.6s / var(--loader-speed, 1)) infinite;
 }
 
 .ld-atom__y {
-  animation: ld-atom-y calc(var(--loader-speed, 1) * 1.6s) infinite;
-  animation-delay: calc(var(--loader-speed, 1) * -0.4s);
+  animation: ld-atom-y calc(1.6s / var(--loader-speed, 1)) infinite;
+  animation-delay: calc(-0.4s / var(--loader-speed, 1));
 }
 
 .ld-atom__orbit--2 .ld-atom__x {
-  animation-delay: calc(var(--loader-speed, 1) * -0.267s);
+  animation-delay: calc(-0.267s / var(--loader-speed, 1));
 }
 
 .ld-atom__orbit--2 .ld-atom__y {
-  animation-delay: calc(var(--loader-speed, 1) * -0.667s);
+  animation-delay: calc(-0.667s / var(--loader-speed, 1));
 }
 
 .ld-atom__orbit--3 .ld-atom__x {
-  animation-delay: calc(var(--loader-speed, 1) * -0.533s);
+  animation-delay: calc(-0.533s / var(--loader-speed, 1));
 }
 
 .ld-atom__orbit--3 .ld-atom__y {
-  animation-delay: calc(var(--loader-speed, 1) * -0.933s);
+  animation-delay: calc(-0.933s / var(--loader-speed, 1));
 }
 
 .ld-loader[data-paused="true"] .ld-atom__x,

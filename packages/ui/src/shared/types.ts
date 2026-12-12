@@ -23,7 +23,7 @@ export type LoaderProps = {
    * @default "currentColor"
    */
   color?: string;
-  /** A number is unitless; a string is passed through to `--loader-speed`. */
+  /** Playback speed multiplier (e.g. `1.5` is faster, `0.5` is slower) written to `--loader-speed`. */
   speed?: number | string;
   /**
    * Visually hidden accessible name announced by the shell.

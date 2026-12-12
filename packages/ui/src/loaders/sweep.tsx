@@ -15,7 +15,7 @@ const SWEEP_CSS = `
   );
   -webkit-mask: radial-gradient(farthest-side, transparent 56%, #000 58%);
   mask: radial-gradient(farthest-side, transparent 56%, #000 58%);
-  animation: ld-sweep-spin calc(var(--loader-speed, 1) * 0.95s) linear infinite;
+  animation: ld-sweep-spin calc(0.95s / var(--loader-speed, 1)) linear infinite;
 }
 
 .ld-loader[data-paused="true"] .ld-sweep {

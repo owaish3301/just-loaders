@@ -15,11 +15,11 @@ const RIPPLE_CSS = `
   stroke-width: 1.6;
   transform-box: view-box;
   transform-origin: center;
-  animation: ld-ripple-out calc(var(--loader-speed, 1) * 1.5s) ease-out infinite;
+  animation: ld-ripple-out calc(1.5s / var(--loader-speed, 1)) ease-out infinite;
 }
 
 .ld-ripple__ring:nth-child(2) {
-  animation-delay: calc(var(--loader-speed, 1) * -0.75s);
+  animation-delay: calc(-0.75s / var(--loader-speed, 1));
 }
 
 .ld-loader[data-paused="true"] .ld-ripple__ring {

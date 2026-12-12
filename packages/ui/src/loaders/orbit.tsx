@@ -23,7 +23,7 @@ const ORBIT_CSS = `
 .ld-orbit__spin {
   transform-box: view-box;
   transform-origin: center;
-  animation: ld-orbit-turn calc(var(--loader-speed, 1) * 1.1s) linear infinite;
+  animation: ld-orbit-turn calc(1.1s / var(--loader-speed, 1)) linear infinite;
 }
 
 .ld-loader[data-paused="true"] .ld-orbit__spin {

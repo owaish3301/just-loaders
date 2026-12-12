@@ -13,27 +13,27 @@ const BLOOM_CSS = `
   fill: var(--loader-color);
   transform-box: fill-box;
   transform-origin: 50% 85%;
-  animation: ld-bloom-pop calc(var(--loader-speed, 1) * 1.2s) ease-in-out infinite;
+  animation: ld-bloom-pop calc(1.2s / var(--loader-speed, 1)) ease-in-out infinite;
 }
 
 .ld-bloom__arm:nth-child(2) .ld-bloom__petal {
-  animation-delay: calc(var(--loader-speed, 1) * -0.2s);
+  animation-delay: calc(-0.2s / var(--loader-speed, 1));
 }
 
 .ld-bloom__arm:nth-child(3) .ld-bloom__petal {
-  animation-delay: calc(var(--loader-speed, 1) * -0.4s);
+  animation-delay: calc(-0.4s / var(--loader-speed, 1));
 }
 
 .ld-bloom__arm:nth-child(4) .ld-bloom__petal {
-  animation-delay: calc(var(--loader-speed, 1) * -0.6s);
+  animation-delay: calc(-0.6s / var(--loader-speed, 1));
 }
 
 .ld-bloom__arm:nth-child(5) .ld-bloom__petal {
-  animation-delay: calc(var(--loader-speed, 1) * -0.8s);
+  animation-delay: calc(-0.8s / var(--loader-speed, 1));
 }
 
 .ld-bloom__arm:nth-child(6) .ld-bloom__petal {
-  animation-delay: calc(var(--loader-speed, 1) * -1s);
+  animation-delay: calc(-1s / var(--loader-speed, 1));
 }
 
 .ld-loader[data-paused="true"] .ld-bloom__petal {

@@ -23,7 +23,7 @@ const LOOP_CSS = `
 
 .ld-loop__line {
   stroke-dasharray: 22 78;
-  animation: ld-loop-run calc(var(--loader-speed, 1) * 1.3s) linear infinite;
+  animation: ld-loop-run calc(1.3s / var(--loader-speed, 1)) linear infinite;
 }
 
 .ld-loader[data-paused="true"] .ld-loop__line {

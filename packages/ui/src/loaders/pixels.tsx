@@ -13,12 +13,12 @@ const PIXELS_CSS = `
 
 .ld-pixels__cell {
   background: var(--loader-color);
-  animation: ld-pixels-chase calc(var(--loader-speed, 1) * 1s) ease-in-out infinite;
+  animation: ld-pixels-chase calc(1s / var(--loader-speed, 1)) ease-in-out infinite;
 }
 
-.ld-pixels__cell:nth-child(1) { animation-delay: calc(var(--loader-speed, 1) * -0.75s); }
-.ld-pixels__cell:nth-child(2) { animation-delay: calc(var(--loader-speed, 1) * -0.5s); }
-.ld-pixels__cell:nth-child(4) { animation-delay: calc(var(--loader-speed, 1) * -0.25s); }
+.ld-pixels__cell:nth-child(1) { animation-delay: calc(-0.75s / var(--loader-speed, 1)); }
+.ld-pixels__cell:nth-child(2) { animation-delay: calc(-0.5s / var(--loader-speed, 1)); }
+.ld-pixels__cell:nth-child(4) { animation-delay: calc(-0.25s / var(--loader-speed, 1)); }
 .ld-pixels__cell:nth-child(3) { animation-delay: 0s; }
 
 .ld-loader[data-paused="true"] .ld-pixels__cell {

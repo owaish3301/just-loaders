@@ -17,16 +17,16 @@ const BARS_CSS = `
   border-radius: 999px;
   background: var(--loader-color);
   transform-origin: center;
-  animation: ld-bars-scale calc(var(--loader-speed, 1) * 0.9s) ease-in-out infinite;
-  animation-delay: calc(var(--loader-speed, 1) * -0.36s);
+  animation: ld-bars-scale calc(0.9s / var(--loader-speed, 1)) ease-in-out infinite;
+  animation-delay: calc(-0.36s / var(--loader-speed, 1));
 }
 
 .ld-bars__bar:nth-child(2) {
-  animation-delay: calc(var(--loader-speed, 1) * -0.24s);
+  animation-delay: calc(-0.24s / var(--loader-speed, 1));
 }
 
 .ld-bars__bar:nth-child(3) {
-  animation-delay: calc(var(--loader-speed, 1) * -0.12s);
+  animation-delay: calc(-0.12s / var(--loader-speed, 1));
 }
 
 .ld-bars__bar:nth-child(4) {

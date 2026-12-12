@@ -16,16 +16,16 @@ const WAVE_CSS = `
   height: 16%;
   border-radius: 50%;
   background: var(--loader-color);
-  animation: ld-wave-bob calc(var(--loader-speed, 1) * 0.9s) cubic-bezier(0.37, 0, 0.63, 1) infinite;
-  animation-delay: calc(var(--loader-speed, 1) * -0.36s);
+  animation: ld-wave-bob calc(0.9s / var(--loader-speed, 1)) cubic-bezier(0.37, 0, 0.63, 1) infinite;
+  animation-delay: calc(-0.36s / var(--loader-speed, 1));
 }
 
 .ld-wave__dot:nth-child(2) {
-  animation-delay: calc(var(--loader-speed, 1) * -0.24s);
+  animation-delay: calc(-0.24s / var(--loader-speed, 1));
 }
 
 .ld-wave__dot:nth-child(3) {
-  animation-delay: calc(var(--loader-speed, 1) * -0.12s);
+  animation-delay: calc(-0.12s / var(--loader-speed, 1));
 }
 
 .ld-wave__dot:nth-child(4) {

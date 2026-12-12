@@ -20,7 +20,7 @@ const CROSS_CSS = `
   top: 42%;
   height: 16%;
   transform-origin: center;
-  animation: ld-cross-x calc(var(--loader-speed, 1) * 0.85s) ease-in-out infinite;
+  animation: ld-cross-x calc(0.85s / var(--loader-speed, 1)) ease-in-out infinite;
 }
 
 .ld-cross__bar--v {
@@ -29,8 +29,8 @@ const CROSS_CSS = `
   left: 42%;
   width: 16%;
   transform-origin: center;
-  animation: ld-cross-y calc(var(--loader-speed, 1) * 0.85s) ease-in-out infinite;
-  animation-delay: calc(var(--loader-speed, 1) * -0.21s);
+  animation: ld-cross-y calc(0.85s / var(--loader-speed, 1)) ease-in-out infinite;
+  animation-delay: calc(-0.21s / var(--loader-speed, 1));
 }
 
 .ld-loader[data-paused="true"] .ld-cross__bar {

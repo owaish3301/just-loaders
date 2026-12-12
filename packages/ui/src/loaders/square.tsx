@@ -7,7 +7,7 @@ const SQUARE_CSS = `
   width: 100%;
   height: 100%;
   display: block;
-  animation: ld-square-turn calc(var(--loader-speed, 1) * 0.85s) cubic-bezier(0.55, 0, 0.45, 1) infinite;
+  animation: ld-square-turn calc(0.85s / var(--loader-speed, 1)) cubic-bezier(0.55, 0, 0.45, 1) infinite;
 }
 
 .ld-square__shape {
