@@ -492,6 +492,12 @@
   padding: 2rem 0 2.25rem;
 }
 
+.propsSection {
+  margin-top: 2rem;
+  border-top: 1px solid var(--line);
+  padding-top: 2.5rem;
+}
+
 .lede {
   max-width: 68ch;
   color: var(--ink);
@@ -501,44 +507,73 @@
 
 .props {
   display: grid;
-  gap: 2rem;
-  margin-top: 2.25rem;
+  gap: 1.25rem;
+  margin-top: 2rem;
+}
+
+.propGroup {
+  padding: 1rem;
+  border: 1px solid var(--line);
 }
 
 .groupTitle {
   font-size: 1rem;
   font-weight: 500;
   letter-spacing: -0.02em;
-  margin-bottom: 0.9rem;
+  padding-bottom: 0.65rem;
+  margin-bottom: 0.75rem;
+  border-bottom: 1px solid var(--line);
 }
 
 .defs {
   display: grid;
-  gap: 1rem;
+  gap: 0.85rem;
 }
 
-.defs div {
+.defRow {
   min-width: 0;
 }
 
 .defs dt {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
   font-family: var(--font-geist-mono), ui-monospace, monospace;
   font-size: 0.875rem;
+}
+
+.propType {
+  font-size: 0.75rem;
+  color: var(--muted);
 }
 
 .defs dd {
   margin-top: 0.2rem;
   color: var(--muted);
   font-size: 0.9375rem;
-  max-width: 36ch;
+  line-height: 1.45;
+}
+
+.defs dd code {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 0.8125rem;
+  color: var(--ink);
 }
 
 .example {
   display: grid;
   gap: 1.25rem;
-  margin-top: 3.25rem;
+  margin-top: 2.5rem;
   padding-top: 2rem;
   border-top: 1px solid var(--line);
+}
+
+.examplePreview {
+  display: grid;
+  gap: 0.9rem;
+  align-content: start;
 }
 
 .exampleCaption {
@@ -547,18 +582,27 @@
 }
 
 .demoButton {
+  appearance: none;
   display: inline-flex;
   align-items: center;
   gap: 0.55rem;
   height: 44px;
   width: fit-content;
   padding: 0 1rem;
+  border: 1px solid var(--ink);
+  border-radius: 0;
   background: var(--ink);
   color: var(--paper);
+  font: inherit;
   font-size: 0.9375rem;
   font-weight: 500;
   line-height: 1;
-  border-radius: 0;
+  cursor: pointer;
+}
+
+.demoButton[aria-pressed="false"] {
+  background: transparent;
+  color: var(--ink);
 }
 
 .footer {
@@ -570,13 +614,20 @@
   align-items: baseline;
   justify-content: space-between;
   gap: 1rem 2rem;
-  padding: 1.35rem 0 1.6rem;
+  padding: 1.5rem 0 1.85rem;
 }
 
 .footerLine {
-  margin: 0;
+  margin: 0.25rem 0 0;
   color: var(--muted);
   font-size: 0.9375rem;
+}
+
+.footerLinks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem;
 }
 
 @media (max-width: 640px) {
@@ -584,11 +635,7 @@
     width: min(1440px, calc(100% - 2rem));
   }
 
-  .snippetBox .code {
-  padding: 0.65rem 0.75rem;
-}
-
-.code {
+  .code {
     white-space: pre-wrap;
     overflow-wrap: anywhere;
   }
@@ -601,7 +648,7 @@
   .footerInner {
     flex-direction: column;
     align-items: flex-start;
-    gap: 0.35rem;
+    gap: 0.75rem;
   }
 }
 
@@ -622,17 +669,13 @@
 
   .props {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 2.5rem;
+    gap: 1.25rem;
   }
 
   .example {
-    grid-template-columns: minmax(12rem, 18rem) minmax(0, 1fr);
-    column-gap: 3rem;
+    grid-template-columns: minmax(14rem, 19rem) minmax(0, 1fr);
+    column-gap: 2.5rem;
     align-items: start;
-  }
-
-  .exampleCaption {
-    grid-column: 1 / -1;
   }
 }
 
@@ -682,11 +725,13 @@
     background: rgb(22 22 22 / 6%);
   }
 
-  .copyButton:not([data-copied="true"]):hover {
+  .copyButton:not([data-copied="true"]):hover,
+  .demoButton[aria-pressed="true"]:hover {
     background: #2a2a2a;
   }
 
-  .secondary:hover {
+  .secondary:hover,
+  .demoButton[aria-pressed="false"]:hover {
     background: rgb(22 22 22 / 6%);
   }
 }

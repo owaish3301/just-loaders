@@ -1,4 +1,5 @@
 import { Spinner } from "@repo/ui/loaders/spinner";
+import { ButtonDemo } from "./button-demo";
 import { catalog } from "./catalog";
 import { LoaderBrowser } from "./loader-browser";
 import styles from "./page.module.css";
@@ -7,17 +8,6 @@ import { standaloneLoader } from "./standalone";
 const sources = Object.fromEntries(
   catalog.map((item) => [item.id, standaloneLoader(item.fileName)]),
 );
-
-const exampleSnippet = `import { Spinner } from "./spinner";
-
-export function SaveButton() {
-  return (
-    <button type="button">
-      <Spinner size={16} label="Saving" />
-      Saving
-    </button>
-  );
-}`;
 
 export default function Home() {
   return (
@@ -92,87 +82,115 @@ export default function Home() {
           </div>
         </section>
 
-        <section className={styles.usage} aria-labelledby="props-title">
+        <section
+          id="props"
+          className={`${styles.usage} ${styles.propsSection}`}
+          aria-labelledby="props-title"
+        >
           <div className={styles.shell}>
             <h2 id="props-title" className={styles.sectionTitle}>
               Shared props
             </h2>
             <p className={styles.lede}>
-              Every loader takes the same props. The default color is
-              currentColor, so the graphic follows nearby text.
+              Every loader shares the exact same API. Color defaults to
+              currentColor, so it inherits automatically from surrounding text.
             </p>
             <div className={styles.props}>
-              <div>
+              <div className={styles.propGroup}>
                 <h3 className={styles.groupTitle}>Appearance</h3>
                 <dl className={styles.defs}>
-                  <div>
-                    <dt>size</dt>
-                    <dd>A number is pixels. A string is any CSS length.</dd>
-                  </div>
-                  <div>
-                    <dt>color</dt>
-                    <dd>Defaults to currentColor.</dd>
-                  </div>
-                  <div>
-                    <dt>speed</dt>
+                  <div className={styles.defRow}>
+                    <dt>
+                      size <span className={styles.propType}>number | string</span>
+                    </dt>
                     <dd>
-                      Playback speed multiplier (e.g. 0.5 for slower, 1.5 for
-                      faster).
+                      A number is pixels. A string is any CSS length. Defaults
+                      to <code>1em</code>.
+                    </dd>
+                  </div>
+                  <div className={styles.defRow}>
+                    <dt>
+                      color <span className={styles.propType}>string</span>
+                    </dt>
+                    <dd>
+                      Written to <code>--loader-color</code>. Defaults to{" "}
+                      <code>currentColor</code>.
+                    </dd>
+                  </div>
+                  <div className={styles.defRow}>
+                    <dt>
+                      speed <span className={styles.propType}>number | string</span>
+                    </dt>
+                    <dd>
+                      Playback speed multiplier (e.g. <code>0.5</code> slower,{" "}
+                      <code>1.5</code> faster).
                     </dd>
                   </div>
                 </dl>
               </div>
-              <div>
-                <h3 className={styles.groupTitle}>Name</h3>
+              <div className={styles.propGroup}>
+                <h3 className={styles.groupTitle}>State &amp; Accessibility</h3>
                 <dl className={styles.defs}>
-                  <div>
-                    <dt>label</dt>
-                    <dd>Accessible name. Defaults to Loading.</dd>
+                  <div className={styles.defRow}>
+                    <dt>
+                      label <span className={styles.propType}>string</span>
+                    </dt>
+                    <dd>
+                      Visually hidden status text. Defaults to{" "}
+                      <code>&quot;Loading&quot;</code>.
+                    </dd>
                   </div>
-                  <div>
-                    <dt>paused</dt>
-                    <dd>Stops the animation when true.</dd>
+                  <div className={styles.defRow}>
+                    <dt>
+                      paused <span className={styles.propType}>boolean</span>
+                    </dt>
+                    <dd>Pauses animations when true.</dd>
                   </div>
                 </dl>
               </div>
-              <div>
+              <div className={styles.propGroup}>
                 <h3 className={styles.groupTitle}>Pass-through</h3>
                 <dl className={styles.defs}>
-                  <div>
-                    <dt>className</dt>
-                    <dd>Added on the root element.</dd>
+                  <div className={styles.defRow}>
+                    <dt>
+                      className <span className={styles.propType}>string</span>
+                    </dt>
+                    <dd>Forwarded onto the root status element.</dd>
                   </div>
-                  <div>
-                    <dt>style</dt>
-                    <dd>Applied on the root, after the loader variables.</dd>
+                  <div className={styles.defRow}>
+                    <dt>
+                      style <span className={styles.propType}>CSSProperties</span>
+                    </dt>
+                    <dd>Applied on the root after the loader CSS variables.</dd>
                   </div>
                 </dl>
               </div>
             </div>
 
-            <div className={styles.example}>
-              <p className={styles.exampleCaption}>
-                The same component, in a button.
-              </p>
-              <div className={styles.demoButton}>
-                <Spinner size={16} label="Saving" />
-                Saving
-              </div>
-              <pre className={styles.code}>
-                <code>{exampleSnippet}</code>
-              </pre>
-            </div>
-
+            <ButtonDemo />
           </div>
         </section>
       </main>
 
       <footer className={styles.footer}>
         <div className={`${styles.shell} ${styles.footerInner}`}>
-          <p className={styles.wordmark}>Just Loaders</p>
-          <p className={styles.footerLine}>
-            Paste the component file, then import it.
-          </p>
+          <div>
+            <p className={styles.wordmark}>Just Loaders</p>
+            <p className={styles.footerLine}>
+              {catalog.length} copy-paste React loaders. Zero dependencies.
+            </p>
+          </div>
+          <nav className={styles.footerLinks} aria-label="Footer">
+            <a className={styles.navLink} href="#catalog">
+              Loaders
+            </a>
+            <a className={styles.navLink} href="#props">
+              Shared props
+            </a>
+            <a className={styles.navLink} href="#top">
+              Back to top
+            </a>
+          </nav>
         </div>
       </footer>
     </div>
