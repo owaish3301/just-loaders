@@ -400,6 +400,7 @@
 
 .chip {
   appearance: none;
+  flex-shrink: 0;
   height: 28px;
   padding: 0 0.55rem;
   border: 1px solid var(--line);
@@ -409,6 +410,7 @@
   font-family: var(--font-geist-mono), ui-monospace, monospace;
   font-size: 0.75rem;
   line-height: 1;
+  white-space: nowrap;
   cursor: pointer;
 }
 

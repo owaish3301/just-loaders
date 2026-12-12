@@ -3,31 +3,30 @@ import { Atom } from "@repo/ui/loaders/atom";
 import { Bars } from "@repo/ui/loaders/bars";
 import { Bike } from "@repo/ui/loaders/bike";
 import { Bloom } from "@repo/ui/loaders/bloom";
-import { Bounce } from "@repo/ui/loaders/bounce";
 import { Cat } from "@repo/ui/loaders/cat";
 import { Chomp } from "@repo/ui/loaders/chomp";
 import { Clock } from "@repo/ui/loaders/clock";
 import { Coffee } from "@repo/ui/loaders/coffee";
 import { Comet } from "@repo/ui/loaders/comet";
-import { Dash } from "@repo/ui/loaders/dash";
+import { Dollar } from "@repo/ui/loaders/dollar";
 import { Dots } from "@repo/ui/loaders/dots";
-import { Flip } from "@repo/ui/loaders/flip";
 import { Ghost } from "@repo/ui/loaders/ghost";
 import { Grid } from "@repo/ui/loaders/grid";
 import { Helix } from "@repo/ui/loaders/helix";
 import { Hourglass } from "@repo/ui/loaders/hourglass";
 import { Loop } from "@repo/ui/loaders/loop";
 import { Orbit } from "@repo/ui/loaders/orbit";
+import { Ricochet } from "@repo/ui/loaders/ricochet";
 import { Ring } from "@repo/ui/loaders/ring";
 import { Ripple } from "@repo/ui/loaders/ripple";
+import { Rise } from "@repo/ui/loaders/rise";
 import { Rocket } from "@repo/ui/loaders/rocket";
+import { Shard } from "@repo/ui/loaders/shard";
 import { Skeleton } from "@repo/ui/loaders/skeleton";
 import { Spinner } from "@repo/ui/loaders/spinner";
 import { Spokes } from "@repo/ui/loaders/spokes";
-import { Square } from "@repo/ui/loaders/square";
 import { Sweep } from "@repo/ui/loaders/sweep";
 import { Typing } from "@repo/ui/loaders/typing";
-import { Wave } from "@repo/ui/loaders/wave";
 import { Zigzag } from "@repo/ui/loaders/zigzag";
 import type { LoaderProps } from "@repo/ui/shared/types";
 
@@ -103,16 +102,6 @@ export const catalog: CatalogEntry[] = [
     Component: Bloom,
   },
   {
-    id: "bounce",
-    name: "Bounce",
-    fileName: "bounce.tsx",
-    use: "For a short wait.",
-    snippet: `import { Bounce } from "./bounce";
-
-<Bounce size={24} />`,
-    Component: Bounce,
-  },
-  {
     id: "comet",
     name: "Comet",
     fileName: "comet.tsx",
@@ -121,26 +110,6 @@ export const catalog: CatalogEntry[] = [
 
 <Comet size={28} />`,
     Component: Comet,
-  },
-  {
-    id: "dash",
-    name: "Dash",
-    fileName: "dash.tsx",
-    use: "For a line of progress.",
-    snippet: `import { Dash } from "./dash";
-
-<Dash size={32} />`,
-    Component: Dash,
-  },
-  {
-    id: "flip",
-    name: "Flip",
-    fileName: "flip.tsx",
-    use: "For a card refresh.",
-    snippet: `import { Flip } from "./flip";
-
-<Flip size={24} />`,
-    Component: Flip,
   },
   {
     id: "grid",
@@ -183,16 +152,6 @@ export const catalog: CatalogEntry[] = [
     Component: Ripple,
   },
   {
-    id: "square",
-    name: "Square",
-    fileName: "square.tsx",
-    use: "For a frame loading.",
-    snippet: `import { Square } from "./square";
-
-<Square size={24} />`,
-    Component: Square,
-  },
-  {
     id: "sweep",
     name: "Sweep",
     fileName: "sweep.tsx",
@@ -201,16 +160,6 @@ export const catalog: CatalogEntry[] = [
 
 <Sweep size={28} />`,
     Component: Sweep,
-  },
-  {
-    id: "wave",
-    name: "Wave",
-    fileName: "wave.tsx",
-    use: "For text that is arriving.",
-    snippet: `import { Wave } from "./wave";
-
-<Wave size={28} />`,
-    Component: Wave,
   },
   {
     id: "zigzag",
@@ -341,5 +290,45 @@ export const catalog: CatalogEntry[] = [
 
 <Rocket size={28} />`,
     Component: Rocket,
+  },
+  {
+    id: "ricochet",
+    name: "Ricochet",
+    fileName: "ricochet.tsx",
+    use: "For an idle long wait.",
+    snippet: `import { Ricochet } from "./ricochet";
+
+<Ricochet size={28} />`,
+    Component: Ricochet,
+  },
+  {
+    id: "shard",
+    name: "Shard",
+    fileName: "shard.tsx",
+    use: "For image generation or processing.",
+    snippet: `import { Shard } from "./shard";
+
+<Shard size={28} />`,
+    Component: Shard,
+  },
+  {
+    id: "dollar",
+    name: "Dollar",
+    fileName: "dollar.tsx",
+    use: "For payments or billing.",
+    snippet: `import { Dollar } from "./dollar";
+
+<Dollar size={28} />`,
+    Component: Dollar,
+  },
+  {
+    id: "rise",
+    name: "Rise",
+    fileName: "rise.tsx",
+    use: "For uploading or syncing.",
+    snippet: `import { Rise } from "./rise";
+
+<Rise size={24} />`,
+    Component: Rise,
   },
 ];
