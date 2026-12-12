@@ -27,7 +27,7 @@ const DASH_CSS = `
   position: absolute;
   left: 0;
   width: 38%;
-  animation: ld-dash-run calc(var(--loader-speed, 1) * 0.9s) ease-in-out infinite;
+  animation: ld-dash-run calc(var(--loader-speed, 1) * 1s) cubic-bezier(0.35, 0.1, 0.65, 0.9) infinite;
 }
 
 .ld-loader[data-paused="true"] .ld-dash__bar {
@@ -43,11 +43,11 @@ const DASH_CSS = `
 
 @keyframes ld-dash-run {
   0% {
-    transform: translateX(-110%);
+    transform: translateX(-100%);
   }
 
   100% {
-    transform: translateX(280%);
+    transform: translateX(265%);
   }
 }
 `;
