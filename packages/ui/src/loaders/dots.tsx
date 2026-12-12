@@ -17,14 +17,15 @@ const DOTS_CSS = `
   border-radius: 50%;
   background: var(--loader-color);
   animation: ld-dots-pulse calc(var(--loader-speed, 1) * 1s) ease-in-out infinite;
+  animation-delay: calc(var(--loader-speed, 1) * -0.32s);
 }
 
 .ld-dots__dot:nth-child(2) {
-  animation-delay: calc(var(--loader-speed, 1) * 0.16s);
+  animation-delay: calc(var(--loader-speed, 1) * -0.16s);
 }
 
 .ld-dots__dot:nth-child(3) {
-  animation-delay: calc(var(--loader-speed, 1) * 0.32s);
+  animation-delay: 0s;
 }
 
 .ld-loader[data-paused="true"] .ld-dots__dot {
@@ -35,6 +36,7 @@ const DOTS_CSS = `
   .ld-dots__dot {
     animation: none;
     opacity: 0.7;
+    transform: none;
   }
 }
 
@@ -42,10 +44,12 @@ const DOTS_CSS = `
   0%,
   100% {
     opacity: 0.25;
+    transform: scale(0.82);
   }
 
   50% {
     opacity: 1;
+    transform: scale(1);
   }
 }
 `;
