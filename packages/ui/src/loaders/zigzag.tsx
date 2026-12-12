@@ -23,8 +23,8 @@ const ZIGZAG_CSS = `
 }
 
 .ld-zigzag__line {
-  stroke-dasharray: 22 78;
-  animation: ld-zigzag-draw calc(var(--loader-speed, 1) * 1s) linear infinite;
+  stroke-dasharray: 24 110;
+  animation: ld-zigzag-draw calc(var(--loader-speed, 1) * 1.1s) cubic-bezier(0.35, 0.1, 0.65, 0.9) infinite;
 }
 
 .ld-loader[data-paused="true"] .ld-zigzag__line {
@@ -39,23 +39,25 @@ const ZIGZAG_CSS = `
 }
 
 @keyframes ld-zigzag-draw {
-  to {
-    stroke-dashoffset: -100;
+  0% {
+    stroke-dashoffset: 25;
+  }
+
+  100% {
+    stroke-dashoffset: -101;
   }
 }
 `;
+
+const ZIGZAG_PATH = "M2 16 L7 8 L12 16 L17 8 L22 16";
 
 export function Zigzag(props: LoaderProps) {
   return (
     <Loader {...props}>
       <StyleTag id="ld-style-zigzag" css={ZIGZAG_CSS} />
       <svg className="ld-zigzag" viewBox="0 0 24 24">
-        <path className="ld-zigzag__track" d="M2 16 L7 8 L12 16 L17 8 L22 16" />
-        <path
-          className="ld-zigzag__line"
-          pathLength={100}
-          d="M2 16 L7 8 L12 16 L17 8 L22 16"
-        />
+        <path className="ld-zigzag__track" d={ZIGZAG_PATH} />
+        <path className="ld-zigzag__line" pathLength={100} d={ZIGZAG_PATH} />
       </svg>
     </Loader>
   );
