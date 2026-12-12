@@ -35,16 +35,29 @@
 .navLinks {
   display: flex;
   align-items: center;
-  gap: 1.25rem;
+  gap: 1.1rem;
   flex-wrap: nowrap;
 }
 
 .navLink {
   color: var(--ink);
-  font-size: 0.9375rem;
+  font-size: 0.875rem;
   line-height: 1;
   text-decoration: none;
   white-space: nowrap;
+}
+
+.navStar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  color: var(--ink);
+  text-decoration: none;
+  line-height: 1;
 }
 
 .hero {
@@ -115,8 +128,27 @@
   width: fit-content;
 }
 
-.cta:active {
+.cta:active,
+.starButton:active {
   transform: translateY(1px);
+}
+
+.starButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  height: 44px;
+  padding: 0 1.05rem;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
 }
 
 .heroSpecimen {
@@ -307,6 +339,7 @@
   justify-items: stretch;
   gap: 0.85rem;
   align-content: start;
+  min-width: 0;
   order: 1;
   padding: 1rem;
   border: 1px solid var(--line);
@@ -682,19 +715,64 @@
   gap: 1.25rem;
 }
 
-@media (max-width: 640px) {
+@media (max-width: 480px) {
+  .navHideMobile {
+    display: none;
+  }
+
+  .navLinks {
+    gap: 0.85rem;
+  }
+
+  .actions {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .cta,
+  .starButton {
+    width: 100%;
+  }
+}
+
+@media (max-width: 719px) {
   .shell {
     width: min(1440px, calc(100% - 2rem));
+  }
+
+  .heroGrid {
+    gap: 1.5rem;
+    padding-top: 1.5rem;
+    padding-bottom: 1.75rem;
+  }
+
+  .specimenCell {
+    min-height: 6.25rem;
+    padding: 0.85rem 0.5rem;
+  }
+
+  .tileGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+
+  .tile {
+    min-height: 5.5rem;
+    padding: 0.7rem 0.35rem;
+    gap: 0.45rem;
+  }
+
+  .stage {
+    min-height: 7rem;
+  }
+
+  .controlRow {
+    flex-wrap: wrap;
   }
 
   .code {
     white-space: pre-wrap;
     overflow-wrap: anywhere;
-  }
-
-  .controlRow {
-    flex-direction: column;
-    align-items: flex-start;
   }
 
   .footerInner {
@@ -704,31 +782,25 @@
   }
 }
 
-@media (min-width: 800px) {
-  .heroGrid {
-    grid-template-columns: minmax(0, 1fr) minmax(260px, 340px);
-    column-gap: 3rem;
-    align-items: center;
-    padding-top: 3rem;
-    padding-bottom: 2.75rem;
-  }
-
+@media (min-width: 640px) and (max-width: 899px) {
   .stepsGrid,
   .props {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1.25rem;
-  }
-
-  .example {
-    grid-template-columns: minmax(14rem, 19rem) minmax(0, 1fr);
-    column-gap: 2.5rem;
-    align-items: start;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
   }
 }
 
-@media (min-width: 960px) {
+@media (min-width: 720px) {
+  .heroGrid {
+    grid-template-columns: minmax(0, 1fr) minmax(240px, 310px);
+    column-gap: 2.25rem;
+    align-items: center;
+    padding-top: 2.5rem;
+    padding-bottom: 2.25rem;
+  }
+
   .browser {
-    grid-template-columns: minmax(0, 1fr) 360px;
+    grid-template-columns: minmax(0, 1fr) 310px;
     align-items: start;
   }
 
@@ -745,17 +817,85 @@
   .tileGrid {
     grid-column: 1;
     grid-row: 2;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
   }
 
   .detail {
     grid-column: 2;
     grid-row: 2;
     position: sticky;
-    top: calc(var(--nav-h) + 1.25rem);
+    top: calc(var(--nav-h) + 1rem);
   }
 
   .empty {
     grid-column: 1;
+  }
+
+  .example {
+    grid-template-columns: minmax(13rem, 17rem) minmax(0, 1fr);
+    column-gap: 2rem;
+    align-items: start;
+  }
+}
+
+@media (min-width: 900px) {
+  .heroGrid {
+    grid-template-columns: minmax(0, 1fr) minmax(260px, 340px);
+    column-gap: 3rem;
+    padding-top: 3rem;
+    padding-bottom: 2.75rem;
+  }
+
+  .stepsGrid,
+  .props {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  .example {
+    grid-template-columns: minmax(14rem, 19rem) minmax(0, 1fr);
+    column-gap: 2.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .browser {
+    grid-template-columns: minmax(0, 1fr) 360px;
+  }
+
+  .tileGrid {
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  }
+
+  .detail {
+    top: calc(var(--nav-h) + 1.25rem);
+  }
+}
+
+@media (pointer: coarse) {
+  .navStar {
+    width: 36px;
+    height: 36px;
+  }
+
+  .letter {
+    width: 2rem;
+    height: 2.25rem;
+  }
+
+  .chip {
+    min-height: 36px;
+    padding: 0 0.7rem;
+  }
+
+  .swatch {
+    width: 30px;
+    height: 30px;
+  }
+
+  .copyInlineButton {
+    min-height: 32px;
+    padding: 0 0.65rem;
   }
 }
 
@@ -783,6 +923,11 @@
     background: #dad9d3;
   }
 
+  .navStar:hover,
+  .starButton:hover {
+    background: rgb(22 22 22 / 6%);
+  }
+
   .copyButton:not([data-copied="true"]):hover,
   .demoButton[aria-pressed="true"]:hover {
     background: #2a2a2a;
@@ -794,7 +939,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .cta:active {
+  .cta:active,
+  .starButton:active {
     transform: none;
   }
 

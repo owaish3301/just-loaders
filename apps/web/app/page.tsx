@@ -11,6 +11,37 @@ const sources = Object.fromEntries(
   catalog.map((item) => [item.id, standaloneLoader(item.fileName)]),
 );
 
+function GitHubIcon({ size = 16 }: { size?: number }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+    >
+      <path d="M12 2C6.475 2 2 6.475 2 12a9.99 9.99 0 0 0 6.838 9.488c.5.087.687-.213.687-.476 0-.237-.013-1.024-.013-1.862-2.512.463-3.162-.612-3.362-1.175-.113-.287-.6-1.175-1.025-1.412-.35-.188-.85-.65-.013-.663.788-.012 1.35.725 1.538 1.025.9 1.512 2.337 1.087 2.912.825.088-.65.35-1.088.638-1.338-2.225-.25-4.55-1.112-4.55-4.937 0-1.088.387-1.987 1.025-2.688-.1-.25-.45-1.275.1-2.65 0 0 .837-.262 2.75 1.026a9.3 9.3 0 0 1 2.5-.338c.85 0 1.7.113 2.5.338 1.912-1.3 2.75-1.026 2.75-1.026.55 1.375.2 2.4.1 2.65.637.7 1.025 1.588 1.025 2.688 0 3.837-2.338 4.687-4.563 4.937.363.313.675.913.675 1.85 0 1.338-.012 2.413-.012 2.75 0 .263.187.575.687.475A10.01 10.01 0 0 0 22 12c0-5.525-4.475-10-10-10Z" />
+    </svg>
+  );
+}
+
+function StarIcon({ size = 14 }: { size?: number }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+    </svg>
+  );
+}
+
 export default function Home() {
   return (
     <div>
@@ -23,19 +54,21 @@ export default function Home() {
             <a className={styles.navLink} href="#catalog">
               Loaders
             </a>
-            <a className={styles.navLink} href="#use">
+            <a className={`${styles.navLink} ${styles.navHideMobile}`} href="#use">
               How to use
             </a>
             <a className={styles.navLink} href="#props">
               Props
             </a>
             <a
-              className={styles.navLink}
+              className={styles.navStar}
               href={REPO_URL}
               target="_blank"
               rel="noreferrer"
+              aria-label="GitHub repository"
+              title="GitHub repository"
             >
-              GitHub
+              <GitHubIcon size={16} />
             </a>
           </nav>
         </div>
@@ -60,6 +93,16 @@ export default function Home() {
               <div className={styles.actions}>
                 <a className={styles.cta} href="#catalog">
                   Browse {catalog.length} loaders
+                </a>
+                <a
+                  className={styles.starButton}
+                  href={REPO_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <GitHubIcon size={16} />
+                  <span>Star on GitHub</span>
+                  <StarIcon size={14} />
                 </a>
               </div>
             </div>

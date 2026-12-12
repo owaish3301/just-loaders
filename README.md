@@ -1,159 +1,75 @@
-# Turborepo starter
+# Just Loaders
 
-This Turborepo starter is maintained by the Turborepo core team.
+**24 zero-dependency React + SVG/CSS loaders you copy as a single file.**
 
-## Using this example
+No package to install, no runtime dependencies, and no CSS framework lock-in. Copy any loader file straight into your React project, import it, and style it with `color`, Tailwind `text-*` classes, or plain CSS.
 
-Run the following command:
+## Why Just Loaders
 
-```sh
-npx create-turbo@latest
+- **One file, zero install:** Every loader on the site copies as a self-contained `.tsx` file with its own types, accessible status shell, and scoped styles.
+- **Follows `currentColor`:** Works seamlessly inside buttons, inline text, or Tailwind classes like `className="text-blue-600"`.
+- **Accessible by default:** Every loader renders `role="status"` with a visually hidden `label`, hides the graphic from screen readers (`aria-hidden`), and respects `prefers-reduced-motion: reduce`.
+- **SSR-safe styles:** Injects scoped `.ld-*` CSS with `<style href={id} precedence="default">` so React 19 deduplicates repeated instances automatically.
+- **Playback speed control:** `speed` works like real playback speed (`1.5` is 1.5× faster, `0.5` is half speed), plus `paused` support.
+
+## Usage
+
+```tsx
+import { Spinner } from "./spinner";
+
+export function SaveButton({ saving }: { saving: boolean }) {
+  return (
+    <button type="button" disabled={saving}>
+      {saving ? <Spinner size={16} label="Saving" /> : null}
+      {saving ? "Saving" : "Save changes"}
+    </button>
+  );
+}
 ```
 
-## What's inside?
+## Shared Props
 
-This Turborepo includes the following packages/apps:
+Every loader accepts the exact same `LoaderProps`:
 
-### Apps and Packages
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `size` | `number \| string` | `1em` | Numbers become pixels (`24` → `24px`); strings pass through as any CSS length. |
+| `color` | `string` | `currentColor` | Written to `--loader-color`. Inherits surrounding text color by default. |
+| `speed` | `number \| string` | `1` | Playback speed multiplier (`0.5` = slower, `1.5` = faster). |
+| `label` | `string` | `"Loading"` | Visually hidden accessible status label announced to screen readers. |
+| `paused` | `boolean` | `false` | Pauses all loader animations when `true`. |
+| `className` | `string` | — | Forwarded onto the root `role="status"` element. |
+| `style` | `CSSProperties` | — | Applied on the root element after the `--loader-*` CSS variables. |
 
-- `docs`: a [Next.js](https://nextjs.org/) app
-- `web`: another [Next.js](https://nextjs.org/) app
-- `@repo/ui`: a stub React component library shared by both `web` and `docs` applications
-- `@repo/eslint-config`: `eslint` configurations (includes `@next/eslint-plugin-next` and `eslint-config-prettier`)
-- `@repo/typescript-config`: `tsconfig.json`s used throughout the monorepo
+## Loaders (24)
 
-Each package/app is 100% [TypeScript](https://www.typescriptlang.org/).
+`Atom` · `Bars` · `Bloom` · `Bounce` · `Comet` · `Cross` · `Dash` · `Dots` · `Flip` · `Grid` · `Helix` · `Ladder` · `Loop` · `Orbit` · `Pixels` · `Pulse` · `Ripple` · `Spinner` · `Square` · `Steps` · `Sweep` · `Triangle` · `Wave` · `Zigzag`
 
-### Utilities
+Source files live in [`packages/ui/src/loaders/`](packages/ui/src/loaders).
 
-This Turborepo has some additional tools already setup for you:
+## Local Development
 
-- [TypeScript](https://www.typescriptlang.org/) for static type checking
-- [ESLint](https://eslint.org/) for code linting
-- [Prettier](https://prettier.io) for code formatting
-
-### Build
-
-To build all apps and packages, run the following command:
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended):
+Requirements: **Node.js >= 24** and **pnpm 11** (`corepack enable` or install `pnpm`).
 
 ```sh
-cd my-turborepo
-turbo build
+pnpm install
+pnpm dev          # Start web gallery and docs apps
+pnpm check-types  # Run TypeScript checks across all packages
+pnpm lint         # Run ESLint (--max-warnings 0)
+pnpm build        # Build all Next.js apps for production
 ```
 
-Without global `turbo`, use your package manager:
+### Monorepo Layout
 
-```sh
-cd my-turborepo
-npx turbo build
-pnpm exec turbo build
-pnpm exec turbo build
-```
+- `apps/web` — The **Just Loaders** gallery, interactive inspector, and single-file copy generator
+- `apps/docs` — Minimal docs stub app
+- `packages/ui` — `@repo/ui` loader components and shared `Loader` shell
+- `packages/eslint-config`, `packages/typescript-config` — Shared tooling configs
 
-You can build a specific package by using a [filter](https://turborepo.dev/docs/crafting-your-repository/running-tasks#using-filters):
+## Contributing
 
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed:
+Contributions are welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a PR.
 
-```sh
-turbo build --filter=docs
-```
+## License
 
-Without global `turbo`:
-
-```sh
-npx turbo build --filter=docs
-pnpm exec turbo build --filter=docs
-pnpm exec turbo build --filter=docs
-```
-
-### Develop
-
-To develop all apps and packages, run the following command:
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended):
-
-```sh
-cd my-turborepo
-turbo dev
-```
-
-Without global `turbo`, use your package manager:
-
-```sh
-cd my-turborepo
-npx turbo dev
-pnpm exec turbo dev
-pnpm exec turbo dev
-```
-
-You can develop a specific package by using a [filter](https://turborepo.dev/docs/crafting-your-repository/running-tasks#using-filters):
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed:
-
-```sh
-turbo dev --filter=web
-```
-
-Without global `turbo`:
-
-```sh
-npx turbo dev --filter=web
-pnpm exec turbo dev --filter=web
-pnpm exec turbo dev --filter=web
-```
-
-### Remote Caching
-
-> [!TIP]
-> Vercel Remote Cache is free for all plans. Get started today at [vercel.com](https://vercel.com/signup?utm_source=remote-cache-sdk&utm_campaign=free_remote_cache).
-
-Turborepo can use a technique known as [Remote Caching](https://turborepo.dev/docs/core-concepts/remote-caching) to share cache artifacts across machines, enabling you to share build caches with your team and CI/CD pipelines.
-
-By default, Turborepo will cache locally. To enable Remote Caching you will need an account with Vercel. If you don't have an account you can [create one](https://vercel.com/signup?utm_source=turborepo-examples), then enter the following commands:
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended):
-
-```sh
-cd my-turborepo
-turbo login
-```
-
-Without global `turbo`, use your package manager:
-
-```sh
-cd my-turborepo
-npx turbo login
-pnpm exec turbo login
-pnpm exec turbo login
-```
-
-This will authenticate the Turborepo CLI with your [Vercel account](https://vercel.com/docs/concepts/personal-accounts/overview).
-
-Next, you can link your Turborepo to your Remote Cache by running the following command from the root of your Turborepo:
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed:
-
-```sh
-turbo link
-```
-
-Without global `turbo`:
-
-```sh
-npx turbo link
-pnpm exec turbo link
-pnpm exec turbo link
-```
-
-## Useful Links
-
-Learn more about the power of Turborepo:
-
-- [Tasks](https://turborepo.dev/docs/crafting-your-repository/running-tasks)
-- [Caching](https://turborepo.dev/docs/crafting-your-repository/caching)
-- [Remote Caching](https://turborepo.dev/docs/core-concepts/remote-caching)
-- [Filtering](https://turborepo.dev/docs/crafting-your-repository/running-tasks#using-filters)
-- [Configuration Options](https://turborepo.dev/docs/reference/configuration)
-- [CLI Usage](https://turborepo.dev/docs/reference/command-line-reference)
+[MIT](LICENSE) © 2026 Owaish

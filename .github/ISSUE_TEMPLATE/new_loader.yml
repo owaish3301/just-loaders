@@ -1,0 +1,19 @@
+name: New loader idea
+description: Suggest a new zero-dependency React loader
+title: "[Loader]: "
+labels: ["enhancement"]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Loader name
+      placeholder: e.g. Sonar, Meter, Cascade
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Visual & motion description
+      description: How should the loader look and animate? Where would someone use it?
+    validations:
+      required: true
