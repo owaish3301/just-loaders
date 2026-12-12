@@ -13,7 +13,6 @@ import { Helix } from "@repo/ui/loaders/helix";
 import { Ladder } from "@repo/ui/loaders/ladder";
 import { Loop } from "@repo/ui/loaders/loop";
 import { Orbit } from "@repo/ui/loaders/orbit";
-import { Pendulum } from "@repo/ui/loaders/pendulum";
 import { Pixels } from "@repo/ui/loaders/pixels";
 import { Pulse } from "@repo/ui/loaders/pulse";
 import { Ripple } from "@repo/ui/loaders/ripple";
@@ -196,16 +195,6 @@ export const catalog: CatalogEntry[] = [
 
 <Loop size={36} />`,
     Component: Loop,
-  },
-  {
-    id: "pendulum",
-    name: "Pendulum",
-    fileName: "pendulum.tsx",
-    use: "For a timed wait.",
-    snippet: `import { Pendulum } from "./pendulum";
-
-<Pendulum size={28} />`,
-    Component: Pendulum,
   },
   {
     id: "pixels",
