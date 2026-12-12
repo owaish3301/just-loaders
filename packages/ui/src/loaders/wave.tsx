@@ -16,19 +16,20 @@ const WAVE_CSS = `
   height: 16%;
   border-radius: 50%;
   background: var(--loader-color);
-  animation: ld-wave-bob calc(var(--loader-speed, 1) * 0.9s) ease-in-out infinite;
+  animation: ld-wave-bob calc(var(--loader-speed, 1) * 0.9s) cubic-bezier(0.37, 0, 0.63, 1) infinite;
+  animation-delay: calc(var(--loader-speed, 1) * -0.36s);
 }
 
 .ld-wave__dot:nth-child(2) {
-  animation-delay: calc(var(--loader-speed, 1) * 0.1s);
+  animation-delay: calc(var(--loader-speed, 1) * -0.24s);
 }
 
 .ld-wave__dot:nth-child(3) {
-  animation-delay: calc(var(--loader-speed, 1) * 0.2s);
+  animation-delay: calc(var(--loader-speed, 1) * -0.12s);
 }
 
 .ld-wave__dot:nth-child(4) {
-  animation-delay: calc(var(--loader-speed, 1) * 0.3s);
+  animation-delay: 0s;
 }
 
 .ld-loader[data-paused="true"] .ld-wave__dot {
@@ -44,11 +45,11 @@ const WAVE_CSS = `
 @keyframes ld-wave-bob {
   0%,
   100% {
-    transform: translateY(55%);
+    transform: translateY(80%);
   }
 
   50% {
-    transform: translateY(-55%);
+    transform: translateY(-80%);
   }
 }
 `;
