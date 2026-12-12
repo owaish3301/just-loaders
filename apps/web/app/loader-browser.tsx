@@ -1,55 +1,109 @@
 "use client";
 
-import { useMemo, useState, type ComponentType } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { catalog } from "./catalog";
-import type { LoaderProps } from "@repo/ui/shared/types";
 import { CopyButton } from "./copy-button";
 import styles from "./page.module.css";
 
 const LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+const SIZES = [16, 24, 36, 64, 88] as const;
+const SPEEDS = [0.6, 1, 1.5] as const;
+const SWATCHES = [
+  { label: "Inherit text color", value: "currentColor" },
+  { label: "Cobalt", value: "#1d4ed8" },
+  { label: "Emerald", value: "#047857" },
+  { label: "Amber", value: "#b45309" },
+  { label: "Crimson", value: "#be123c" },
+] as const;
 
-function DetailGraphic({
-  component: Graphic,
-  label,
-}: {
-  component: ComponentType<LoaderProps>;
-  label: string;
-}) {
-  return <Graphic size={88} label={label} />;
+function buildSnippet(
+  name: string,
+  fileName: string,
+  options: {
+    size: number;
+    color: string;
+    speed: number;
+    paused: boolean;
+  },
+) {
+  const importName = fileName.replace(/\.tsx$/, "");
+  const props = [`size={${options.size}}`];
+  if (options.color !== "currentColor") {
+    props.push(`color="${options.color}"`);
+  }
+  if (options.speed !== 1) {
+    props.push(`speed={${options.speed}}`);
+  }
+  if (options.paused) {
+    props.push("paused");
+  }
+  return `import { ${name} } from "./${importName}";\n\n<${name} ${props.join(" ")} />`;
 }
 
 export function LoaderBrowser({ sources }: { sources: Record<string, string> }) {
+  const sortedCatalog = useMemo(
+    () => catalog.slice().sort((a, b) => a.name.localeCompare(b.name)),
+    [],
+  );
+
   const [query, setQuery] = useState("");
-  const [selectedId, setSelectedId] = useState(catalog[0]?.id ?? "");
+  const [selectedId, setSelectedId] = useState(sortedCatalog[0]?.id ?? "");
+  const [size, setSize] = useState<number>(64);
+  const [speed, setSpeed] = useState<number>(1);
+  const [color, setColor] = useState<string>("currentColor");
+  const [surface, setSurface] = useState<"light" | "dark">("light");
+  const [paused, setPaused] = useState(false);
+  const [showSource, setShowSource] = useState(false);
+
+  useEffect(() => {
+    const param = new URLSearchParams(window.location.search).get("loader");
+    if (param && sortedCatalog.some((item) => item.id === param)) {
+      setSelectedId(param);
+    }
+  }, [sortedCatalog]);
 
   const items = useMemo(() => {
     const needle = query.trim().toLowerCase();
-    return catalog
-      .filter((item) => {
-        if (!needle) return true;
-        return (
-          item.name.toLowerCase().includes(needle) ||
-          item.fileName.toLowerCase().includes(needle) ||
-          item.use.toLowerCase().includes(needle)
-        );
-      })
-      .slice()
-      .sort((a, b) => a.name.localeCompare(b.name));
-  }, [query]);
+    if (!needle) return sortedCatalog;
+    return sortedCatalog.filter(
+      (item) =>
+        item.name.toLowerCase().includes(needle) ||
+        item.fileName.toLowerCase().includes(needle) ||
+        item.use.toLowerCase().includes(needle),
+    );
+  }, [query, sortedCatalog]);
 
   const selected = items.find((item) => item.id === selectedId) ?? items[0];
   const present = new Set(items.map((item) => item.name[0]?.toUpperCase()));
 
+  function selectLoader(id: string) {
+    setSelectedId(id);
+    const url = new URL(window.location.href);
+    url.searchParams.set("loader", id);
+    window.history.replaceState(null, "", url.toString());
+  }
+
   function jumpTo(letter: string) {
     const match = items.find((item) => item.name[0]?.toUpperCase() === letter);
     if (!match) return;
-    setSelectedId(match.id);
+    selectLoader(match.id);
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     document.getElementById(`loader-${match.id}`)?.scrollIntoView({
       block: "nearest",
       behavior: reduce ? "auto" : "smooth",
     });
   }
+
+  const SelectedComponent = selected?.Component;
+  const snippet = selected
+    ? buildSnippet(selected.name, selected.fileName, {
+        size,
+        color,
+        speed,
+        paused,
+      })
+    : "";
+  const sourceCode = selected ? (sources[selected.id] ?? "") : "";
 
   return (
     <div className={styles.browser}>
@@ -63,6 +117,7 @@ export function LoaderBrowser({ sources }: { sources: Record<string, string> }) 
         <input
           id="loader-search"
           type="search"
+          placeholder="Search by name or use case..."
           value={query}
           onChange={(event) => setQuery(event.target.value)}
         />
@@ -94,7 +149,7 @@ export function LoaderBrowser({ sources }: { sources: Record<string, string> }) 
                   type="button"
                   className={styles.tile}
                   aria-pressed={pressed}
-                  onClick={() => setSelectedId(item.id)}
+                  onClick={() => selectLoader(item.id)}
                 >
                   <span aria-hidden="true">
                     <Active size={36} label={item.name} />
@@ -107,19 +162,155 @@ export function LoaderBrowser({ sources }: { sources: Record<string, string> }) 
         </ul>
       )}
 
-      {selected ? (
+      {selected && SelectedComponent ? (
         <aside className={styles.detail} aria-label={selected.name}>
-          <DetailGraphic component={selected.Component} label={selected.name} />
-          <h3 className={styles.name}>{selected.name}</h3>
-          <p className={styles.use}>{selected.use}</p>
-          <pre className={styles.code}>
-            <code>{selected.snippet}</code>
-          </pre>
-          <CopyButton
-            key={selected.id}
-            code={sources[selected.id] ?? ""}
-            label={selected.fileName}
-          />
+          <div
+            className={
+              surface === "dark"
+                ? `${styles.stage} ${styles.stageDark}`
+                : styles.stage
+            }
+          >
+            <SelectedComponent
+              size={size}
+              color={color}
+              speed={speed}
+              paused={paused}
+              label={selected.name}
+            />
+          </div>
+
+          <div className={styles.detailHead}>
+            <div>
+              <h3 className={styles.name}>{selected.name}</h3>
+              <p className={styles.use}>{selected.use}</p>
+            </div>
+            <button
+              type="button"
+              className={styles.chip}
+              aria-pressed={surface === "dark"}
+              onClick={() =>
+                setSurface((prev) => (prev === "light" ? "dark" : "light"))
+              }
+            >
+              {surface === "dark" ? "Dark bg" : "Light bg"}
+            </button>
+          </div>
+
+          <div className={styles.controls}>
+            <div className={styles.controlRow}>
+              <span className={styles.controlLabel}>Size</span>
+              <div className={styles.chipGroup} role="group" aria-label="Size">
+                {SIZES.map((option) => (
+                  <button
+                    key={option}
+                    type="button"
+                    className={styles.chip}
+                    aria-pressed={size === option}
+                    onClick={() => setSize(option)}
+                  >
+                    {option}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className={styles.controlRow}>
+              <span className={styles.controlLabel}>Speed</span>
+              <div className={styles.chipGroup} role="group" aria-label="Speed">
+                {SPEEDS.map((option) => (
+                  <button
+                    key={option}
+                    type="button"
+                    className={styles.chip}
+                    aria-pressed={speed === option}
+                    onClick={() => setSpeed(option)}
+                  >
+                    {option}×
+                  </button>
+                ))}
+                <button
+                  type="button"
+                  className={styles.chip}
+                  aria-pressed={paused}
+                  onClick={() => setPaused((prev) => !prev)}
+                >
+                  {paused ? "Play" : "Pause"}
+                </button>
+              </div>
+            </div>
+
+            <div className={styles.controlRow}>
+              <span className={styles.controlLabel}>Color</span>
+              <div className={styles.swatchGroup} role="group" aria-label="Color">
+                {SWATCHES.map((swatch) => (
+                  <button
+                    key={swatch.value}
+                    type="button"
+                    className={styles.swatch}
+                    aria-label={swatch.label}
+                    aria-pressed={color === swatch.value}
+                    onClick={() => setColor(swatch.value)}
+                    style={{
+                      background:
+                        swatch.value === "currentColor"
+                          ? "linear-gradient(135deg, var(--paper) 48%, var(--ink) 52%)"
+                          : swatch.value,
+                    }}
+                  />
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <div className={styles.snippetBox}>
+            <div className={styles.snippetHead}>
+              <span className={styles.snippetTitle}>Usage</span>
+              <CopyButton
+                key={`${selected.id}-jsx`}
+                code={snippet}
+                label="JSX"
+                idleText="Copy JSX"
+                copiedText="Copied"
+                variant="compact"
+              />
+            </div>
+            <pre className={styles.code}>
+              <code>{snippet}</code>
+            </pre>
+          </div>
+
+          <div className={styles.fileActions}>
+            <CopyButton
+              key={selected.id}
+              code={sourceCode}
+              label={selected.fileName}
+              idleText={`Copy ${selected.fileName}`}
+              copiedText={`Copied ${selected.fileName}`}
+            />
+            <button
+              type="button"
+              className={styles.sourceToggle}
+              aria-expanded={showSource}
+              onClick={() => setShowSource((prev) => !prev)}
+            >
+              {showSource ? "Hide" : "View"}
+            </button>
+          </div>
+
+          {showSource ? (
+            <div className={styles.sourceBox}>
+              <div className={styles.snippetHead}>
+                <span className={styles.snippetTitle}>{selected.fileName}</span>
+                <span className={styles.snippetMeta}>
+                  {sourceCode.split("\n").length} lines
+                </span>
+              </div>
+              <pre className={styles.sourceCode}>
+                <code>{sourceCode}</code>
+              </pre>
+            </div>
+          ) : null}
         </aside>
       ) : null}
     </div>

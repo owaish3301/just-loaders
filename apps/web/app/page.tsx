@@ -72,9 +72,9 @@ export default function Home() {
               How to use
             </h2>
             <p className={styles.lede}>
-              Choose a loader, then press the black button that says click to
-              copy. Paste that file into your project and use the import next
-              to it.
+              Pick a loader, test its size, speed, and color in the preview,
+              then copy the standalone file straight into your project. Zero
+              packages to install.
             </p>
           </div>
         </section>
@@ -115,7 +115,10 @@ export default function Home() {
                   </div>
                   <div>
                     <dt>speed</dt>
-                    <dd>A number is a unitless multiplier. A string is passed through.</dd>
+                    <dd>
+                      Playback speed multiplier (e.g. 0.5 for slower, 1.5 for
+                      faster).
+                    </dd>
                   </div>
                 </dl>
               </div>
