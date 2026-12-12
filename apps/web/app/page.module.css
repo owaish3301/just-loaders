@@ -191,8 +191,7 @@
 }
 
 .section {
-  padding: 2.5rem 0 0.25rem;
-  border-top: 1px solid var(--line);
+  padding: 2.5rem 0 1.5rem;
 }
 
 .sectionTitle {
@@ -542,12 +541,12 @@
 }
 
 .usage {
-  padding: 2rem 0 2.25rem;
+  padding: 2.25rem 0 2.25rem;
+  border-top: 1px solid var(--line);
 }
 
 .propsSection {
-  margin-top: 2rem;
-  border-top: 1px solid var(--line);
+  margin-top: 0.5rem;
   padding-top: 2.5rem;
 }
 

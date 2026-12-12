@@ -5,6 +5,8 @@ import { LoaderBrowser } from "./loader-browser";
 import styles from "./page.module.css";
 import { standaloneLoader } from "./standalone";
 
+const REPO_URL = "https://github.com/owaish3301/just-loaders";
+
 const sources = Object.fromEntries(
   catalog.map((item) => [item.id, standaloneLoader(item.fileName)]),
 );
@@ -18,14 +20,22 @@ export default function Home() {
             Just Loaders
           </a>
           <nav className={styles.navLinks} aria-label="Primary">
-            <a className={styles.navLink} href="#use">
-              How to use
-            </a>
             <a className={styles.navLink} href="#catalog">
               Loaders
             </a>
+            <a className={styles.navLink} href="#use">
+              How to use
+            </a>
             <a className={styles.navLink} href="#props">
               Props
+            </a>
+            <a
+              className={styles.navLink}
+              href={REPO_URL}
+              target="_blank"
+              rel="noreferrer"
+            >
+              GitHub
             </a>
           </nav>
         </div>
@@ -57,6 +67,19 @@ export default function Home() {
           </div>
         </section>
 
+        <section
+          id="catalog"
+          className={styles.section}
+          aria-labelledby="catalog-title"
+        >
+          <div className={styles.shell}>
+            <h2 id="catalog-title" className={styles.sectionTitle}>
+              Loaders
+            </h2>
+            <LoaderBrowser sources={sources} />
+          </div>
+        </section>
+
         <section className={styles.usage} id="use" aria-labelledby="usage-title">
           <div className={styles.shell}>
             <h2 id="usage-title" className={styles.sectionTitle}>
@@ -83,25 +106,11 @@ export default function Home() {
                 <span className={styles.stepNum}>03</span>
                 <h3 className={styles.stepTitle}>Import &amp; ship</h3>
                 <p className={styles.stepText}>
-                  Render it inline or in a button—pass <code>size</code>,{" "}
-                  <code>color</code>, <code>speed</code>, or{" "}
-                  <code>paused</code> whenever needed.
+                  Works with Tailwind (<code>className=&quot;text-blue-600&quot;</code>),
+                  CSS modules, or plain CSS—color inherits automatically.
                 </p>
               </li>
             </ol>
-          </div>
-        </section>
-
-        <section
-          id="catalog"
-          className={styles.section}
-          aria-labelledby="catalog-title"
-        >
-          <div className={styles.shell}>
-            <h2 id="catalog-title" className={styles.sectionTitle}>
-              Loaders
-            </h2>
-            <LoaderBrowser sources={sources} />
           </div>
         </section>
 
@@ -200,7 +209,7 @@ export default function Home() {
           <div>
             <p className={styles.wordmark}>Just Loaders</p>
             <p className={styles.footerLine}>
-              {catalog.length} copy-paste React loaders. Zero dependencies.
+              {catalog.length} copy-paste React loaders · Zero dependencies · MIT
             </p>
           </div>
           <nav className={styles.footerLinks} aria-label="Footer">
@@ -209,6 +218,14 @@ export default function Home() {
             </a>
             <a className={styles.navLink} href="#props">
               Shared props
+            </a>
+            <a
+              className={styles.navLink}
+              href={REPO_URL}
+              target="_blank"
+              rel="noreferrer"
+            >
+              GitHub
             </a>
             <a className={styles.navLink} href="#top">
               Back to top
