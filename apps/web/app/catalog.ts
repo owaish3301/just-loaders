@@ -9,20 +9,15 @@ import { Chomp } from "@repo/ui/loaders/chomp";
 import { Clock } from "@repo/ui/loaders/clock";
 import { Coffee } from "@repo/ui/loaders/coffee";
 import { Comet } from "@repo/ui/loaders/comet";
-import { Cross } from "@repo/ui/loaders/cross";
 import { Dash } from "@repo/ui/loaders/dash";
 import { Dots } from "@repo/ui/loaders/dots";
-import { DualRing } from "@repo/ui/loaders/dual-ring";
 import { Flip } from "@repo/ui/loaders/flip";
 import { Ghost } from "@repo/ui/loaders/ghost";
 import { Grid } from "@repo/ui/loaders/grid";
 import { Helix } from "@repo/ui/loaders/helix";
 import { Hourglass } from "@repo/ui/loaders/hourglass";
-import { Ladder } from "@repo/ui/loaders/ladder";
 import { Loop } from "@repo/ui/loaders/loop";
 import { Orbit } from "@repo/ui/loaders/orbit";
-import { Pixels } from "@repo/ui/loaders/pixels";
-import { Pulse } from "@repo/ui/loaders/pulse";
 import { Ring } from "@repo/ui/loaders/ring";
 import { Ripple } from "@repo/ui/loaders/ripple";
 import { Rocket } from "@repo/ui/loaders/rocket";
@@ -30,9 +25,7 @@ import { Skeleton } from "@repo/ui/loaders/skeleton";
 import { Spinner } from "@repo/ui/loaders/spinner";
 import { Spokes } from "@repo/ui/loaders/spokes";
 import { Square } from "@repo/ui/loaders/square";
-import { Steps } from "@repo/ui/loaders/steps";
 import { Sweep } from "@repo/ui/loaders/sweep";
-import { Triangle } from "@repo/ui/loaders/triangle";
 import { Typing } from "@repo/ui/loaders/typing";
 import { Wave } from "@repo/ui/loaders/wave";
 import { Zigzag } from "@repo/ui/loaders/zigzag";
@@ -78,16 +71,6 @@ export const catalog: CatalogEntry[] = [
 
 <Bars size={32} speed={0.9} />`,
     Component: Bars,
-  },
-  {
-    id: "pulse",
-    name: "Pulse",
-    fileName: "pulse.tsx",
-    use: "For a soft wait.",
-    snippet: `import { Pulse } from "./pulse";
-
-<Pulse size={36} />`,
-    Component: Pulse,
   },
   {
     id: "orbit",
@@ -140,16 +123,6 @@ export const catalog: CatalogEntry[] = [
     Component: Comet,
   },
   {
-    id: "cross",
-    name: "Cross",
-    fileName: "cross.tsx",
-    use: "For a centered wait.",
-    snippet: `import { Cross } from "./cross";
-
-<Cross size={24} />`,
-    Component: Cross,
-  },
-  {
     id: "dash",
     name: "Dash",
     fileName: "dash.tsx",
@@ -190,16 +163,6 @@ export const catalog: CatalogEntry[] = [
     Component: Helix,
   },
   {
-    id: "ladder",
-    name: "Ladder",
-    fileName: "ladder.tsx",
-    use: "For a list loading.",
-    snippet: `import { Ladder } from "./ladder";
-
-<Ladder size={28} />`,
-    Component: Ladder,
-  },
-  {
     id: "loop",
     name: "Loop",
     fileName: "loop.tsx",
@@ -208,16 +171,6 @@ export const catalog: CatalogEntry[] = [
 
 <Loop size={36} />`,
     Component: Loop,
-  },
-  {
-    id: "pixels",
-    name: "Pixels",
-    fileName: "pixels.tsx",
-    use: "For an image loading.",
-    snippet: `import { Pixels } from "./pixels";
-
-<Pixels size={24} />`,
-    Component: Pixels,
   },
   {
     id: "ripple",
@@ -240,16 +193,6 @@ export const catalog: CatalogEntry[] = [
     Component: Square,
   },
   {
-    id: "steps",
-    name: "Steps",
-    fileName: "steps.tsx",
-    use: "For a staged task.",
-    snippet: `import { Steps } from "./steps";
-
-<Steps size={32} />`,
-    Component: Steps,
-  },
-  {
     id: "sweep",
     name: "Sweep",
     fileName: "sweep.tsx",
@@ -258,16 +201,6 @@ export const catalog: CatalogEntry[] = [
 
 <Sweep size={28} />`,
     Component: Sweep,
-  },
-  {
-    id: "triangle",
-    name: "Triangle",
-    fileName: "triangle.tsx",
-    use: "For a compact mark.",
-    snippet: `import { Triangle } from "./triangle";
-
-<Triangle size={24} />`,
-    Component: Triangle,
   },
   {
     id: "wave",
@@ -298,16 +231,6 @@ export const catalog: CatalogEntry[] = [
 
 <Clock size={24} />`,
     Component: Clock,
-  },
-  {
-    id: "dual-ring",
-    name: "DualRing",
-    fileName: "dual-ring.tsx",
-    use: "For a fetch.",
-    snippet: `import { DualRing } from "./dual-ring";
-
-<DualRing size={24} />`,
-    Component: DualRing,
   },
   {
     id: "ring",

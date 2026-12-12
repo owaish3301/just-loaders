@@ -14,18 +14,18 @@ const geistMono = localFont({
 export const metadata: Metadata = {
   title: "Just Loaders",
   description:
-    "37 zero-dependency React loaders you copy as a single file. Color inherits from surrounding text.",
+    "30 zero-dependency React loaders you copy as a single file. Color inherits from surrounding text.",
   openGraph: {
     title: "Just Loaders",
     description:
-      "37 zero-dependency React loaders you copy as a single file. Color inherits from surrounding text.",
+      "30 zero-dependency React loaders you copy as a single file. Color inherits from surrounding text.",
     type: "website",
   },
   twitter: {
     card: "summary",
     title: "Just Loaders",
     description:
-      "37 zero-dependency React loaders you copy as a single file. Color inherits from surrounding text.",
+      "30 zero-dependency React loaders you copy as a single file. Color inherits from surrounding text.",
   },
 };
 
