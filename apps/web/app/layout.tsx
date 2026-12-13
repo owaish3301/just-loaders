@@ -43,11 +43,20 @@ export const metadata: Metadata = {
     siteName: SITE_NAME,
     type: "website",
     locale: "en_US",
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: `${SITE_NAME} — 32 copy-paste React and SVG loading components`,
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: `${SITE_NAME} — 32 Copy-Paste React & SVG Loading Components`,
     description: DESCRIPTION,
+    images: ["/opengraph-image"],
   },
 };
 
