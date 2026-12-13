@@ -25,7 +25,10 @@ import { Shard } from "@repo/ui/loaders/shard";
 import { Skeleton } from "@repo/ui/loaders/skeleton";
 import { Spinner } from "@repo/ui/loaders/spinner";
 import { Spokes } from "@repo/ui/loaders/spokes";
+import { Stream } from "@repo/ui/loaders/stream";
 import { Sweep } from "@repo/ui/loaders/sweep";
+import { Synapse } from "@repo/ui/loaders/synapse";
+import { Think } from "@repo/ui/loaders/think";
 import { Typing } from "@repo/ui/loaders/typing";
 import { Zigzag } from "@repo/ui/loaders/zigzag";
 import type { LoaderProps } from "@repo/ui/shared/types";
@@ -220,6 +223,36 @@ export const catalog: CatalogEntry[] = [
 
 <Typing size={24} label="Typing" />`,
     Component: Typing,
+  },
+  {
+    id: "stream",
+    name: "Stream",
+    fileName: "stream.tsx",
+    use: "For streaming or generating text.",
+    snippet: `import { Stream } from "./stream";
+
+<Stream size={28} label="Generating" />`,
+    Component: Stream,
+  },
+  {
+    id: "synapse",
+    name: "Synapse",
+    fileName: "synapse.tsx",
+    use: "For an agent reasoning through steps.",
+    snippet: `import { Synapse } from "./synapse";
+
+<Synapse size={28} label="Thinking" />`,
+    Component: Synapse,
+  },
+  {
+    id: "think",
+    name: "Think",
+    fileName: "think.tsx",
+    use: "For AI agent thinking.",
+    snippet: `import { Think } from "./think";
+
+<Think size={28} label="Thinking" />`,
+    Component: Think,
   },
   {
     id: "chomp",
