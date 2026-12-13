@@ -4,9 +4,84 @@ import { catalog } from "./catalog";
 import { HeroSpecimen } from "./hero-specimen";
 import { LoaderBrowser } from "./loader-browser";
 import styles from "./page.module.css";
+import { REPO_URL, SITE_NAME, SITE_URL } from "./site";
 import { standaloneLoader } from "./standalone";
 
-const REPO_URL = "https://github.com/owaish3301/just-loaders";
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      url: SITE_URL,
+      name: SITE_NAME,
+      description:
+        "32 zero-dependency React + SVG/CSS loading spinners and AI agent indicators you copy as a single .tsx file.",
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": `${SITE_URL}/#software`,
+      name: SITE_NAME,
+      applicationCategory: "DeveloperApplication",
+      operatingSystem: "Web",
+      softwareVersion: "1.0",
+      isAccessibleForFree: true,
+      url: SITE_URL,
+      codeRepository: REPO_URL,
+      license: "https://opensource.org/licenses/MIT",
+      programmingLanguage: ["TypeScript", "React", "SVG", "CSS"],
+      offers: {
+        "@type": "Offer",
+        price: "0",
+        priceCurrency: "USD",
+      },
+      description:
+        "Copy-paste React loading components distributed as standalone .tsx files with zero runtime dependencies and automatic currentColor inheritance.",
+    },
+    {
+      "@type": "ItemList",
+      "@id": `${SITE_URL}/#loaders`,
+      name: "Just Loaders Component Catalog",
+      numberOfItems: catalog.length,
+      itemListElement: catalog.map((item, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: item.name,
+        url: `${SITE_URL}/loaders/${item.id}`,
+      })),
+    },
+    {
+      "@type": "FAQPage",
+      "@id": `${SITE_URL}/#faq`,
+      mainEntity: [
+        {
+          "@type": "Question",
+          name: "How do I install Just Loaders in React?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "You do not install an npm package. Pick any loader, copy its standalone .tsx file (or download/curl it from /raw/<name>.tsx) into your React project, and import it directly.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "Does Just Loaders work with React 18, React 19, and Tailwind CSS?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Yes. Every loader renders scoped CSS directly in JSX (deduplicated automatically in React 19 via href/precedence) and defaults color to currentColor so Tailwind text-* classes work out of the box.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "Are Just Loaders components accessible?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Yes. Every loader wraps its SVG/CSS graphic in a role=\"status\" container with a visually hidden label prop, hides the decorative graphic with aria-hidden=\"true\", and respects prefers-reduced-motion: reduce.",
+          },
+        },
+      ],
+    },
+  ],
+};
 
 const initialSource = {
   id: "spinner",
@@ -65,6 +140,12 @@ function StarIcon({ size = 14 }: { size?: number }) {
 export default function Home() {
   return (
     <div>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
       <header className={styles.header}>
         <div className={`${styles.shell} ${styles.nav}`}>
           <a className={styles.wordmark} href="#top">
@@ -288,6 +369,9 @@ export default function Home() {
             <Link className={styles.navLink} href="/docs">
               Docs
             </Link>
+            <a className={styles.navLink} href="/llms.txt">
+              llms.txt
+            </a>
             <a
               className={styles.navLink}
               href={REPO_URL}

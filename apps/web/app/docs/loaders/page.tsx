@@ -9,6 +9,7 @@ export const metadata: Metadata = {
   title: "All Loaders (32)",
   description:
     "Categorized directory of all 32 Just Loaders components with live previews and one-click standalone file copy.",
+  alternates: { canonical: "/docs/loaders" },
 };
 
 const sources = Object.fromEntries(

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useMemo, useState } from "react";
 import { docsCatalog, type LoaderCategory } from "../_lib/catalog";
 import { CopyButton } from "./copy-button";
@@ -83,7 +84,9 @@ export function LoaderReference({
               <article key={item.id} className={styles.loaderCard}>
                 <div className={styles.loaderTop}>
                   <div>
-                    <h2 className={styles.loaderName}>{item.name}</h2>
+                    <h2 className={styles.loaderName}>
+                      <Link href={`/loaders/${item.id}`}>{item.name}</Link>
+                    </h2>
                     <p className={styles.loaderCategory}>{item.category}</p>
                   </div>
                   <div

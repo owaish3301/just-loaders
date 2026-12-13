@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
+import { SITE_NAME, SITE_URL } from "./site";
 
 const geistSans = localFont({
   src: "./fonts/GeistVF.woff",
@@ -11,21 +12,42 @@ const geistMono = localFont({
   variable: "--font-geist-mono",
 });
 
+const DESCRIPTION =
+  "32 zero-dependency React + SVG/CSS loading spinners and AI agent indicators you copy as a single .tsx file. No npm install, accessible by default, inherits currentColor.";
+
 export const metadata: Metadata = {
-  title: "Just Loaders",
-  description:
-    "32 zero-dependency React loaders you copy as a single file. Color inherits from surrounding text.",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: `${SITE_NAME} — 32 Copy-Paste React & SVG Loading Components`,
+    template: `%s — ${SITE_NAME}`,
+  },
+  description: DESCRIPTION,
+  keywords: [
+    "react loaders",
+    "react loading spinner",
+    "svg loader react",
+    "css loaders react",
+    "copy paste react components",
+    "zero dependency spinner",
+    "tailwind loading spinner",
+    "ai agent loading indicator",
+    "just loaders",
+  ],
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
-    title: "Just Loaders",
-    description:
-      "32 zero-dependency React loaders you copy as a single file. Color inherits from surrounding text.",
+    title: `${SITE_NAME} — 32 Copy-Paste React & SVG Loading Components`,
+    description: DESCRIPTION,
+    url: SITE_URL,
+    siteName: SITE_NAME,
     type: "website",
+    locale: "en_US",
   },
   twitter: {
-    card: "summary",
-    title: "Just Loaders",
-    description:
-      "32 zero-dependency React loaders you copy as a single file. Color inherits from surrounding text.",
+    card: "summary_large_image",
+    title: `${SITE_NAME} — 32 Copy-Paste React & SVG Loading Components`,
+    description: DESCRIPTION,
   },
 };
 

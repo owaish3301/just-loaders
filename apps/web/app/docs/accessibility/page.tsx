@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   title: "Accessibility & Contrast",
   description:
     "Accessible status semantics, prefers-reduced-motion fallbacks, pause controls, and Windows High Contrast Mode support.",
+  alternates: { canonical: "/docs/accessibility" },
 };
 
 const SHELL_MARKUP_SNIPPET = `<span

@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   title: "Styling & CSS Variables",
   description:
     "How color inheritance, sizing, playback speed, and CSS custom properties work across Just Loaders.",
+  alternates: { canonical: "/docs/styling" },
 };
 
 const TAILWIND_SNIPPET = `import { Orbit } from "./orbit";

@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   title: "AI & Agent Patterns",
   description:
     "How to map reasoning, tool execution, web search, file reads, command runs, and text streaming to Just Loaders.",
+  alternates: { canonical: "/docs/ai-patterns" },
 };
 
 const STATE_MACHINE_SNIPPET = `import { Invoke } from "./invoke";

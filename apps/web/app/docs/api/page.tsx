@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   title: "Shared Props & API",
   description:
     "Complete TypeScript API, default constants, CSS variable mappings, and SSR style deduplication reference.",
+  alternates: { canonical: "/docs/api" },
 };
 
 const TYPES_SNIPPET = `export const LOADER_DEFAULT_COLOR = "currentColor";

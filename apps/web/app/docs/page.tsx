@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   title: "Overview & Quick Start",
   description:
     "Get started with Just Loaders: 32 zero-dependency React + SVG/CSS loaders you copy as a single file.",
+  alternates: { canonical: "/docs" },
 };
 
 const QUICK_START_SNIPPET = `import { Spinner } from "./spinner";
