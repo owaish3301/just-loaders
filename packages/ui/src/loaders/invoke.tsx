@@ -76,13 +76,13 @@ const INVOKE_CSS = `
   0%,
   100% {
     transform: translateX(0px);
-    opacity: 0.42;
+    opacity: 0.34;
   }
 
   22%,
   58% {
-    transform: translateX(0.65px);
-    opacity: 0.92;
+    transform: translateX(1.1px);
+    opacity: 1;
   }
 }
 
@@ -90,13 +90,13 @@ const INVOKE_CSS = `
   0%,
   100% {
     transform: translateX(0px);
-    opacity: 0.42;
+    opacity: 0.34;
   }
 
   22%,
   58% {
-    transform: translateX(-0.65px);
-    opacity: 0.92;
+    transform: translateX(-1.1px);
+    opacity: 1;
   }
 }
 
@@ -104,16 +104,16 @@ const INVOKE_CSS = `
   0%,
   100% {
     transform: translateX(0px);
-    opacity: 0.72;
+    opacity: 0.65;
   }
 
   25% {
-    transform: translateX(1.1px);
+    transform: translateX(1.9px);
     opacity: 1;
   }
 
   65% {
-    transform: translateX(0.35px);
+    transform: translateX(0.6px);
     opacity: 0.9;
   }
 }
@@ -122,12 +122,12 @@ const INVOKE_CSS = `
   0%,
   18%,
   100% {
-    transform: scale(0.75);
-    opacity: 0.32;
+    transform: scale(0.65);
+    opacity: 0.26;
   }
 
   38% {
-    transform: scale(1.25);
+    transform: scale(1.38);
     opacity: 1;
   }
 
@@ -151,8 +151,8 @@ export function Invoke(props: LoaderProps) {
           className="ld-invoke__bracket ld-invoke__bracket--right"
           d="M17.2 5.8 L20.2 5.8 L20.2 18.2 L17.2 18.2"
         />
-        <path className="ld-invoke__chevron" d="M8.7 9.1 L12 12 L8.7 14.9" />
-        <circle className="ld-invoke__dot" cx="15.4" cy="12" r="1.4" />
+        <path className="ld-invoke__chevron" d="M7.8 9.1 L11.1 12 L7.8 14.9" />
+        <circle className="ld-invoke__dot" cx="15.6" cy="12" r="1.45" />
       </svg>
     </Loader>
   );

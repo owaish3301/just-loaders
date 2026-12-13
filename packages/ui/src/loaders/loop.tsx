@@ -45,13 +45,13 @@ const LOOP_CSS = `
 `;
 
 const LOOP_PATH =
-  "M24 12 C24 12 18 4 12 4 C4 4 4 20 12 20 C18 20 24 12 24 12 C24 12 30 4 36 4 C44 4 44 20 36 20 C30 20 24 12 24 12 Z";
+  "M12 12 C9.2 3.4 2.8 3.4 2.8 12 C2.8 20.6 9.2 20.6 12 12 C14.8 3.4 21.2 3.4 21.2 12 C21.2 20.6 14.8 20.6 12 12 Z";
 
 export function Loop(props: LoaderProps) {
   return (
     <Loader {...props}>
       <StyleTag id="ld-style-loop" css={LOOP_CSS} />
-      <svg className="ld-loop" viewBox="0 0 48 24">
+      <svg className="ld-loop" viewBox="0 0 24 24">
         <path className="ld-loop__track" d={LOOP_PATH} />
         <path className="ld-loop__line" pathLength={100} d={LOOP_PATH} />
       </svg>

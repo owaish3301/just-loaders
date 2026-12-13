@@ -12,14 +12,14 @@ import { StyleTag } from "@repo/ui/shared/style-tag";
 // Loop path through the neurons. `f` is where each neuron sits along the
 // path (0–1), so it fires exactly when the spark's head arrives.
 const NEURONS = [
-  { x: 4, y: 12, f: 0 },
-  { x: 10, y: 6, f: 0.205 },
-  { x: 16, y: 9, f: 0.368 },
-  { x: 20, y: 15, f: 0.542 },
-  { x: 10, y: 18, f: 0.795 },
+  { x: 4.8, y: 12, f: 0 },
+  { x: 10.2, y: 6.2, f: 0.207 },
+  { x: 15.8, y: 9.1, f: 0.371 },
+  { x: 19.2, y: 14.9, f: 0.547 },
+  { x: 10.2, y: 17.8, f: 0.793 },
 ];
 
-const PATH = "M4 12 L10 6 L16 9 L20 15 L10 18 Z";
+const PATH = "M4.8 12 L10.2 6.2 L15.8 9.1 L19.2 14.9 L10.2 17.8 Z";
 
 const SYNAPSE_CSS = `
 .ld-synapse {
@@ -27,7 +27,6 @@ const SYNAPSE_CSS = `
   width: 100%;
   height: 100%;
   display: block;
-  overflow: visible;
 }
 
 .ld-synapse__web {
@@ -99,8 +98,8 @@ const SYNAPSE_CSS = `
 
 @keyframes ld-synapse-halo {
   0%   { opacity: 0.7; transform: scale(1); }
-  30%  { opacity: 0;   transform: scale(2.6); }
-  100% { opacity: 0;   transform: scale(2.6); }
+  30%  { opacity: 0;   transform: scale(2.2); }
+  100% { opacity: 0;   transform: scale(2.2); }
 }
 `;
 
@@ -110,7 +109,7 @@ export function Synapse(props: LoaderProps) {
       <StyleTag id="ld-style-synapse" css={SYNAPSE_CSS} />
       <svg className="ld-synapse" viewBox="0 0 24 24">
         {/* Faint network: the loop plus a few cross-connections. */}
-        <path className="ld-synapse__web" d={`${PATH} M10 6 L10 18 M16 9 L10 18 M4 12 L16 9`} />
+        <path className="ld-synapse__web" d={`${PATH} M10.2 6.2 L10.2 17.8 M15.8 9.1 L10.2 17.8 M4.8 12 L15.8 9.1`} />
         <path className="ld-synapse__spark" d={PATH} pathLength={100} />
         {NEURONS.map((n) => {
           const style = { "--ld-f": n.f } as CSSProperties;

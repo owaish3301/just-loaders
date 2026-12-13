@@ -63,11 +63,11 @@ const TERMINAL_CSS = `
   0%,
   100% {
     transform: translateX(0px);
-    opacity: 0.72;
+    opacity: 0.55;
   }
 
   35% {
-    transform: translateX(0.55px);
+    transform: translateX(1.15px);
     opacity: 1;
   }
 }
