@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { trackEvent } from "./analytics";
 import { catalog } from "./catalog";
 import { CopyButton } from "./copy-button";
 import styles from "./page.module.css";
@@ -91,6 +92,7 @@ export function LoaderBrowser({ sources }: { sources: Record<string, string> }) 
 
   function selectLoader(id: string) {
     setSelectedId(id);
+    trackEvent("loader_selected", { id });
     const url = new URL(window.location.href);
     url.searchParams.set("loader", id);
     window.history.replaceState(null, "", url.toString());

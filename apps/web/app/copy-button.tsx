@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { trackEvent } from "./analytics";
 import styles from "./page.module.css";
 
 type CopyButtonProps = {
@@ -38,6 +39,9 @@ export function CopyButton({
     const finish = (ok: boolean) => {
       setCopied(ok);
       setFailed(!ok);
+      if (ok) {
+        trackEvent("code_copied", { label, variant });
+      }
       if (timerRef.current !== null) {
         window.clearTimeout(timerRef.current);
       }
