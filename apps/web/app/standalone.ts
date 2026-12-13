@@ -25,7 +25,7 @@ function read(relativePath: string) {
 }
 
 const shell = [
-  'import { type CSSProperties, type ReactNode } from "react";',
+  'import { type CSSProperties, type ReactNode, type StyleHTMLAttributes } from "react";',
   strip(read("shared/types.ts")),
   strip(read("shared/css-vars.ts")),
   strip(read("shared/style-tag.tsx")),

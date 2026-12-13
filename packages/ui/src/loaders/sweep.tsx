@@ -28,6 +28,18 @@ const SWEEP_CSS = `
   }
 }
 
+@media (forced-colors: active) {
+  .ld-sweep {
+    forced-color-adjust: none;
+    background: conic-gradient(
+      from 0deg,
+      transparent 0deg 210deg,
+      CanvasText 355deg,
+      transparent 360deg
+    );
+  }
+}
+
 @keyframes ld-sweep-spin {
   to {
     transform: rotate(360deg);

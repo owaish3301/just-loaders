@@ -9,7 +9,7 @@ No package to install, no runtime dependencies, and no CSS framework lock-in. Co
 - **One file, zero install:** Every loader on the site copies as a self-contained `.tsx` file with its own types, accessible status shell, and scoped styles.
 - **Follows `currentColor`:** Works seamlessly inside buttons, inline text, or Tailwind classes like `className="text-blue-600"`.
 - **Accessible by default:** Every loader renders `role="status"` with a visually hidden `label`, hides the graphic from screen readers (`aria-hidden`), and respects `prefers-reduced-motion: reduce`.
-- **SSR-safe styles:** Injects scoped `.ld-*` CSS with `<style href={id} precedence="default">` so React 19 deduplicates repeated instances automatically.
+- **SSR-safe & React 18/19 ready:** Injects scoped `.ld-*` CSS directly in JSX—works in React 18 and 19, and React 19 deduplicates repeated instances automatically via `href`/`precedence`.
 - **Playback speed control:** `speed` works like real playback speed (`1.5` is 1.5× faster, `0.5` is half speed), plus `paused` support.
 
 ## Usage
@@ -53,16 +53,15 @@ Requirements: **Node.js >= 24** and **pnpm 11** (`corepack enable` or install `p
 
 ```sh
 pnpm install
-pnpm dev          # Start web gallery and docs apps
+pnpm dev          # Start the Next.js app (gallery + /docs)
 pnpm check-types  # Run TypeScript checks across all packages
 pnpm lint         # Run ESLint (--max-warnings 0)
-pnpm build        # Build all Next.js apps for production
+pnpm build        # Build the Next.js app for production
 ```
 
 ### Monorepo Layout
 
-- `apps/web` — The **Just Loaders** gallery, interactive inspector, and single-file copy generator
-- `apps/docs` — Minimal docs stub app
+- `apps/web` — The **Just Loaders** gallery, interactive inspector, `/docs` documentation, and single-file copy generator
 - `packages/ui` — `@repo/ui` loader components and shared `Loader` shell
 - `packages/eslint-config`, `packages/typescript-config` — Shared tooling configs
 

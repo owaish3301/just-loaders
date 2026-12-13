@@ -75,6 +75,22 @@ const SKELETON_CSS = `
   }
 }
 
+@media (forced-colors: active) {
+  .ld-skeleton__line::before {
+    background: CanvasText;
+  }
+
+  .ld-skeleton__line::after {
+    forced-color-adjust: none;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      CanvasText 50%,
+      transparent 100%
+    );
+  }
+}
+
 @keyframes ld-skeleton-sweep {
   0% {
     transform: translateX(-100%);

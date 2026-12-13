@@ -37,6 +37,12 @@ const GRID_CSS = `
   }
 }
 
+@media (forced-colors: active) {
+  .ld-grid__cell {
+    background: CanvasText;
+  }
+}
+
 @keyframes ld-grid-blink {
   0%,
   55%,

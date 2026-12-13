@@ -45,6 +45,12 @@ const BARS_CSS = `
   }
 }
 
+@media (forced-colors: active) {
+  .ld-bars__bar {
+    background: CanvasText;
+  }
+}
+
 @keyframes ld-bars-scale {
   0%,
   100% {

@@ -1,10 +1,12 @@
 :root {
   --ground: #b9b8b2;
   --paper: #e4e3de;
+  --surface: #ecebe6;
   --ink: #161616;
   --muted: #3a3a3a;
   --accent: #1d4ed8;
   --line: rgb(22 22 22 / 20%);
+  --line-strong: rgb(22 22 22 / 38%);
   --nav-h: 56px;
   color-scheme: light;
 }

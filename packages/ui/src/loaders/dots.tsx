@@ -40,6 +40,12 @@ const DOTS_CSS = `
   }
 }
 
+@media (forced-colors: active) {
+  .ld-dots__dot {
+    background: CanvasText;
+  }
+}
+
 @keyframes ld-dots-pulse {
   0%,
   100% {

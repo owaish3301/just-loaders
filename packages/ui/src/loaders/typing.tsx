@@ -41,6 +41,12 @@ const TYPING_CSS = `
   }
 }
 
+@media (forced-colors: active) {
+  .ld-typing__dot {
+    background: CanvasText;
+  }
+}
+
 @keyframes ld-typing-hop {
   0%,
   42%,

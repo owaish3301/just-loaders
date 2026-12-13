@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ButtonDemo } from "./button-demo";
 import { catalog } from "./catalog";
 import { HeroSpecimen } from "./hero-specimen";
@@ -57,9 +58,9 @@ export default function Home() {
             <a className={`${styles.navLink} ${styles.navHideMobile}`} href="#use">
               How to use
             </a>
-            <a className={styles.navLink} href="#props">
-              Props
-            </a>
+            <Link className={styles.navLink} href="/docs">
+              Docs
+            </Link>
             <a
               className={styles.navStar}
               href={REPO_URL}
@@ -262,6 +263,9 @@ export default function Home() {
             <a className={styles.navLink} href="#props">
               Shared props
             </a>
+            <Link className={styles.navLink} href="/docs">
+              Docs
+            </Link>
             <a
               className={styles.navLink}
               href={REPO_URL}

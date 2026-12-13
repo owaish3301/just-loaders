@@ -106,6 +106,12 @@ const DOLLAR_CSS = `
   }
 }
 
+@media (forced-colors: active) {
+  .ld-dollar__shadow {
+    background: CanvasText;
+  }
+}
+
 @keyframes ld-dollar-flip {
   0%,
   10% {
