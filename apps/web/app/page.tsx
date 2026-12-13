@@ -8,8 +8,27 @@ import { standaloneLoader } from "./standalone";
 
 const REPO_URL = "https://github.com/owaish3301/just-loaders";
 
-const sources = Object.fromEntries(
-  catalog.map((item) => [item.id, standaloneLoader(item.fileName)]),
+const initialSource = {
+  id: "spinner",
+  code: standaloneLoader("spinner.tsx"),
+};
+
+const HERO_IDS = new Set(["spinner", "dollar", "comet", "synapse"]);
+
+const heroPreviews = Object.fromEntries(
+  catalog
+    .filter((item) => HERO_IDS.has(item.id))
+    .map((item) => {
+      const Icon = item.Component;
+      return [item.id, <Icon key={item.id} size={40} label={item.name} />];
+    }),
+);
+
+const tilePreviews = Object.fromEntries(
+  catalog.map((item) => {
+    const Icon = item.Component;
+    return [item.id, <Icon key={item.id} size={36} label={item.name} />];
+  }),
 );
 
 function GitHubIcon({ size = 16 }: { size?: number }) {
@@ -107,7 +126,7 @@ export default function Home() {
                 </a>
               </div>
             </div>
-            <HeroSpecimen />
+            <HeroSpecimen previews={heroPreviews} />
           </div>
         </section>
 
@@ -120,7 +139,10 @@ export default function Home() {
             <h2 id="catalog-title" className={styles.sectionTitle}>
               Loaders
             </h2>
-            <LoaderBrowser sources={sources} />
+            <LoaderBrowser
+              initialSource={initialSource}
+              tilePreviews={tilePreviews}
+            />
           </div>
         </section>
 

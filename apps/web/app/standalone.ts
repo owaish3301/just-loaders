@@ -32,7 +32,17 @@ const shell = [
   strip(read("shared/loader.tsx")),
 ].join("\n\n");
 
+/** Shared shell prepended to every standalone loader file. */
+export function standaloneShell() {
+  return shell;
+}
+
+/** Stripped loader component body without the shared shell. */
+export function loaderBody(fileName: string) {
+  return strip(read(join("loaders", fileName)));
+}
+
 /** One file a visitor can paste into any React app. */
 export function standaloneLoader(fileName: string) {
-  return `${shell}\n\n${strip(read(join("loaders", fileName)))}\n`;
+  return `${shell}\n\n${loaderBody(fileName)}\n`;
 }

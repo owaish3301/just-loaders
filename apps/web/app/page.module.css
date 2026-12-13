@@ -326,13 +326,6 @@
   line-height: 1.2;
 }
 
-.tileFile {
-  font-family: var(--font-geist-mono), ui-monospace, monospace;
-  font-size: 0.6875rem;
-  line-height: 1.2;
-  color: var(--muted);
-}
-
 .detail {
   display: grid;
   justify-items: stretch;

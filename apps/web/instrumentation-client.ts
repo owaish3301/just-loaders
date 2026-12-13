@@ -1,18 +1,27 @@
-import posthog from "posthog-js";
+import { initPostHog } from "./app/posthog-client";
 
-const posthogKey =
-  process.env.NEXT_PUBLIC_POSTHOG_KEY ??
-  process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN;
+if (typeof window !== "undefined") {
+  let started = false;
+  const start = () => {
+    if (started) return;
+    started = true;
+    void initPostHog();
+  };
 
-const uiHost = (
-  process.env.NEXT_PUBLIC_POSTHOG_HOST ?? "https://us.posthog.com"
-).replace(".i.posthog.com", ".posthog.com");
+  const scheduleIdle = () => {
+    if (typeof window.requestIdleCallback === "function") {
+      window.requestIdleCallback(start, { timeout: 2500 });
+    } else {
+      window.setTimeout(start, 1500);
+    }
+  };
 
-if (posthogKey) {
-  posthog.init(posthogKey, {
-    api_host: "/_ph",
-    ui_host: uiHost,
-    defaults: "2026-08-30",
-    person_profiles: "identified_only",
-  });
+  if (document.readyState === "complete") {
+    scheduleIdle();
+  } else {
+    window.addEventListener("load", scheduleIdle, { once: true });
+  }
+
+  window.addEventListener("pointerdown", start, { once: true, passive: true });
+  window.addEventListener("keydown", start, { once: true, passive: true });
 }

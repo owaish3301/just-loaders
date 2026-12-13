@@ -1,19 +1,20 @@
 "use client";
 
-import { Comet } from "@repo/ui/loaders/comet";
-import { Dollar } from "@repo/ui/loaders/dollar";
-import { Spinner } from "@repo/ui/loaders/spinner";
-import { Synapse } from "@repo/ui/loaders/synapse";
+import type { ReactNode } from "react";
 import styles from "./page.module.css";
 
 const SPECIMENS = [
-  { id: "spinner", name: "Spinner", file: "spinner.tsx", Component: Spinner },
-  { id: "dollar", name: "Dollar", file: "dollar.tsx", Component: Dollar },
-  { id: "comet", name: "Comet", file: "comet.tsx", Component: Comet },
-  { id: "synapse", name: "Synapse", file: "synapse.tsx", Component: Synapse },
+  { id: "spinner", file: "spinner.tsx" },
+  { id: "dollar", file: "dollar.tsx" },
+  { id: "comet", file: "comet.tsx" },
+  { id: "synapse", file: "synapse.tsx" },
 ] as const;
 
-export function HeroSpecimen() {
+export function HeroSpecimen({
+  previews,
+}: {
+  previews: Record<string, ReactNode>;
+}) {
   function openLoader(id: string) {
     window.dispatchEvent(new CustomEvent("ld-select-loader", { detail: id }));
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -25,16 +26,14 @@ export function HeroSpecimen() {
 
   return (
     <div className={styles.heroSpecimen} aria-label="Featured loaders">
-      {SPECIMENS.map(({ id, name, file, Component }) => (
+      {SPECIMENS.map(({ id, file }) => (
         <button
           key={id}
           type="button"
           className={styles.specimenCell}
           onClick={() => openLoader(id)}
         >
-          <span aria-hidden="true">
-            <Component size={40} label={name} />
-          </span>
+          <span aria-hidden="true">{previews[id]}</span>
           <span className={styles.specimenLabel}>{file}</span>
         </button>
       ))}
