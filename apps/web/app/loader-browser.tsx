@@ -1,12 +1,18 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { trackEvent } from "./analytics";
-import { catalog } from "./catalog";
+import { catalog, type LoaderCategory } from "./catalog";
 import { CopyButton } from "./copy-button";
 import styles from "./page.module.css";
 
-const LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+const CATEGORIES: readonly ("All" | LoaderCategory)[] = [
+  "All",
+  "Core",
+  "AI & Agents",
+  "Process",
+  "Playful",
+];
 const SIZES = [16, 24, 36, 64, 88] as const;
 const SPEEDS = [0.6, 1, 1.5] as const;
 const SWATCHES = [
@@ -38,7 +44,20 @@ function buildSnippet(
   if (options.paused) {
     props.push("paused");
   }
-  return `import { ${name} } from "./${importName}";\n\n<${name} ${props.join(" ")} />`;
+  return `// Import from wherever you saved ${fileName}\nimport { ${name} } from "./${importName}";\n\n<${name} ${props.join(" ")} />`;
+}
+
+function downloadSource(fileName: string, content: string) {
+  const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = fileName;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  URL.revokeObjectURL(url);
+  trackEvent("file_downloaded", { fileName });
 }
 
 export function LoaderBrowser({ sources }: { sources: Record<string, string> }) {
@@ -47,8 +66,15 @@ export function LoaderBrowser({ sources }: { sources: Record<string, string> }) 
     [],
   );
 
+  const [category, setCategory] = useState<"All" | LoaderCategory>("All");
   const [query, setQuery] = useState("");
-  const [selectedId, setSelectedId] = useState(sortedCatalog[0]?.id ?? "");
+  const [selectedId, setSelectedId] = useState(
+    () =>
+      sortedCatalog.find((item) => item.id === "spinner")?.id ??
+      sortedCatalog[0]?.id ??
+      "",
+  );
+  const detailRef = useRef<HTMLElement | null>(null);
   const [size, setSize] = useState<number>(64);
   const [speed, setSpeed] = useState<number>(1);
   const [color, setColor] = useState<string>("currentColor");
@@ -76,19 +102,35 @@ export function LoaderBrowser({ sources }: { sources: Record<string, string> }) 
     return () => window.removeEventListener("ld-select-loader", onSelect);
   }, [sortedCatalog]);
 
+  const categoryCounts = useMemo(() => {
+    const counts: Record<"All" | LoaderCategory, number> = {
+      All: sortedCatalog.length,
+      Core: 0,
+      "AI & Agents": 0,
+      Process: 0,
+      Playful: 0,
+    };
+    for (const item of sortedCatalog) {
+      counts[item.category] += 1;
+    }
+    return counts;
+  }, [sortedCatalog]);
+
   const items = useMemo(() => {
     const needle = query.trim().toLowerCase();
-    if (!needle) return sortedCatalog;
-    return sortedCatalog.filter(
-      (item) =>
-        item.name.toLowerCase().includes(needle) ||
-        item.fileName.toLowerCase().includes(needle) ||
-        item.use.toLowerCase().includes(needle),
-    );
-  }, [query, sortedCatalog]);
+    return sortedCatalog
+      .filter((item) => category === "All" || item.category === category)
+      .filter(
+        (item) =>
+          !needle ||
+          item.name.toLowerCase().includes(needle) ||
+          item.fileName.toLowerCase().includes(needle) ||
+          item.category.toLowerCase().includes(needle) ||
+          item.use.toLowerCase().includes(needle),
+      );
+  }, [category, query, sortedCatalog]);
 
   const selected = items.find((item) => item.id === selectedId) ?? items[0];
-  const present = new Set(items.map((item) => item.name[0]?.toUpperCase()));
 
   function selectLoader(id: string) {
     setSelectedId(id);
@@ -96,17 +138,16 @@ export function LoaderBrowser({ sources }: { sources: Record<string, string> }) 
     const url = new URL(window.location.href);
     url.searchParams.set("loader", id);
     window.history.replaceState(null, "", url.toString());
-  }
 
-  function jumpTo(letter: string) {
-    const match = items.find((item) => item.name[0]?.toUpperCase() === letter);
-    if (!match) return;
-    selectLoader(match.id);
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    document.getElementById(`loader-${match.id}`)?.scrollIntoView({
-      block: "nearest",
-      behavior: reduce ? "auto" : "smooth",
-    });
+    if (window.matchMedia("(max-width: 719px)").matches) {
+      const reduce = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      ).matches;
+      detailRef.current?.scrollIntoView({
+        block: "start",
+        behavior: reduce ? "auto" : "smooth",
+      });
+    }
   }
 
   const SelectedComponent = selected?.Component;
@@ -132,20 +173,24 @@ export function LoaderBrowser({ sources }: { sources: Record<string, string> }) 
         <input
           id="loader-search"
           type="search"
-          placeholder="Search by name or use case..."
+          placeholder="Search by name or use case (e.g. button, AI, terminal)..."
           value={query}
           onChange={(event) => setQuery(event.target.value)}
         />
-        <div className={styles.letters} aria-label="Jump to a letter">
-          {LETTERS.map((letter) => (
+        <div
+          className={styles.categoryFilters}
+          role="group"
+          aria-label="Filter by category"
+        >
+          {CATEGORIES.map((cat) => (
             <button
-              key={letter}
+              key={cat}
               type="button"
-              className={styles.letter}
-              disabled={!present.has(letter)}
-              onClick={() => jumpTo(letter)}
+              className={styles.chip}
+              aria-pressed={category === cat}
+              onClick={() => setCategory(cat)}
             >
-              {letter}
+              {cat} ({categoryCounts[cat]})
             </button>
           ))}
         </div>
@@ -170,6 +215,7 @@ export function LoaderBrowser({ sources }: { sources: Record<string, string> }) 
                     <Active size={36} label={item.name} />
                   </span>
                   <span className={styles.tileName}>{item.name}</span>
+                  <span className={styles.tileFile}>{item.fileName}</span>
                 </button>
               </li>
             );
@@ -178,7 +224,7 @@ export function LoaderBrowser({ sources }: { sources: Record<string, string> }) 
       )}
 
       {selected && SelectedComponent ? (
-        <aside className={styles.detail} aria-label={selected.name}>
+        <aside ref={detailRef} className={styles.detail} aria-label={selected.name}>
           <div
             className={
               surface === "dark"
@@ -278,54 +324,82 @@ export function LoaderBrowser({ sources }: { sources: Record<string, string> }) 
             </div>
           </div>
 
-          <div className={styles.snippetBox}>
-            <div className={styles.snippetHead}>
-              <span className={styles.snippetTitle}>Usage</span>
-              <CopyButton
-                key={`${selected.id}-jsx`}
-                code={snippet}
-                label="JSX"
-                idleText="Copy JSX"
-                copiedText="Copied"
-                variant="compact"
-              />
+          <div className={styles.inspectorStep}>
+            <div className={styles.inspectorStepHead}>
+              <span className={styles.inspectorStepTitle}>
+                Step 1 — Add <code>{selected.fileName}</code> to your project
+              </span>
+              <span className={styles.inspectorStepHint}>
+                e.g. <code>components/loaders/{selected.fileName}</code>
+              </span>
             </div>
-            <pre className={styles.code}>
-              <code>{snippet}</code>
-            </pre>
-          </div>
 
-          <div className={styles.fileActions}>
-            <CopyButton
-              key={selected.id}
-              code={sourceCode}
-              label={selected.fileName}
-              idleText={`Copy ${selected.fileName}`}
-              copiedText={`Copied ${selected.fileName}`}
-            />
-            <button
-              type="button"
-              className={styles.sourceToggle}
-              aria-expanded={showSource}
-              onClick={() => setShowSource((prev) => !prev)}
-            >
-              {showSource ? "Hide" : "View"}
-            </button>
-          </div>
-
-          {showSource ? (
-            <div className={styles.sourceBox}>
-              <div className={styles.snippetHead}>
-                <span className={styles.snippetTitle}>{selected.fileName}</span>
-                <span className={styles.snippetMeta}>
-                  {sourceCode.split("\n").length} lines
-                </span>
+            <div className={styles.fileActions}>
+              <CopyButton
+                key={selected.id}
+                code={sourceCode}
+                label={selected.fileName}
+                idleText={`Copy ${selected.fileName}`}
+                copiedText={`Copied ${selected.fileName}`}
+              />
+              <div className={styles.secondaryActions}>
+                <button
+                  type="button"
+                  className={styles.secondaryAction}
+                  onClick={() => downloadSource(selected.fileName, sourceCode)}
+                >
+                  Download .tsx
+                </button>
+                <button
+                  type="button"
+                  className={styles.sourceToggle}
+                  aria-expanded={showSource}
+                  onClick={() => setShowSource((prev) => !prev)}
+                >
+                  {showSource ? "Hide source" : "View source"}
+                </button>
               </div>
-              <pre className={styles.sourceCode}>
-                <code>{sourceCode}</code>
+            </div>
+
+            {showSource ? (
+              <div className={styles.sourceBox}>
+                <div className={styles.snippetHead}>
+                  <span className={styles.snippetTitle}>{selected.fileName}</span>
+                  <span className={styles.snippetMeta}>
+                    {sourceCode.split("\n").length} lines
+                  </span>
+                </div>
+                <pre className={styles.sourceCode}>
+                  <code>{sourceCode}</code>
+                </pre>
+              </div>
+            ) : null}
+          </div>
+
+          <div className={styles.inspectorStep}>
+            <div className={styles.inspectorStepHead}>
+              <span className={styles.inspectorStepTitle}>
+                Step 2 — Import &amp; render
+              </span>
+            </div>
+
+            <div className={styles.snippetBox}>
+              <div className={styles.snippetHead}>
+                <span className={styles.snippetTitle}>Usage</span>
+                <CopyButton
+                  key={`${selected.id}-jsx`}
+                  code={snippet}
+                  label="JSX"
+                  idleText="Copy JSX"
+                  copiedText="Copied"
+                  variant="compact"
+                />
+              </div>
+              <pre className={styles.code}>
+                <code>{snippet}</code>
               </pre>
             </div>
-          ) : null}
+          </div>
         </aside>
       ) : null}
     </div>

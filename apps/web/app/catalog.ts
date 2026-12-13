@@ -33,10 +33,13 @@ import { Terminal } from "@repo/ui/loaders/terminal";
 import { Typing } from "@repo/ui/loaders/typing";
 import type { LoaderProps } from "@repo/ui/shared/types";
 
+export type LoaderCategory = "Core" | "AI & Agents" | "Process" | "Playful";
+
 export type CatalogEntry = {
   id: string;
   name: string;
   fileName: string;
+  category: LoaderCategory;
   use: string;
   snippet: string;
   Component: ComponentType<LoaderProps>;
@@ -48,6 +51,7 @@ export const catalog: CatalogEntry[] = [
     id: "spinner",
     name: "Spinner",
     fileName: "spinner.tsx",
+    category: "Core",
     use: "For a button.",
     snippet: `import { Spinner } from "./spinner";
 
@@ -58,6 +62,7 @@ export const catalog: CatalogEntry[] = [
     id: "dots",
     name: "Dots",
     fileName: "dots.tsx",
+    category: "Core",
     use: "For an inline status.",
     snippet: `import { Dots } from "./dots";
 
@@ -68,6 +73,7 @@ export const catalog: CatalogEntry[] = [
     id: "bars",
     name: "Bars",
     fileName: "bars.tsx",
+    category: "Core",
     use: "For a page wait.",
     snippet: `import { Bars } from "./bars";
 
@@ -78,6 +84,7 @@ export const catalog: CatalogEntry[] = [
     id: "orbit",
     name: "Orbit",
     fileName: "orbit.tsx",
+    category: "Core",
     use: "For a pending action.",
     snippet: `import { Orbit } from "./orbit";
 
@@ -88,6 +95,7 @@ export const catalog: CatalogEntry[] = [
     id: "bloom",
     name: "Bloom",
     fileName: "bloom.tsx",
+    category: "Process",
     use: "For a soft open.",
     snippet: `import { Bloom } from "./bloom";
 
@@ -98,6 +106,7 @@ export const catalog: CatalogEntry[] = [
     id: "comet",
     name: "Comet",
     fileName: "comet.tsx",
+    category: "Process",
     use: "For a long request.",
     snippet: `import { Comet } from "./comet";
 
@@ -108,6 +117,7 @@ export const catalog: CatalogEntry[] = [
     id: "grid",
     name: "Grid",
     fileName: "grid.tsx",
+    category: "Core",
     use: "For tiles loading in.",
     snippet: `import { Grid } from "./grid";
 
@@ -118,6 +128,7 @@ export const catalog: CatalogEntry[] = [
     id: "loop",
     name: "Loop",
     fileName: "loop.tsx",
+    category: "Process",
     use: "For an ongoing task.",
     snippet: `import { Loop } from "./loop";
 
@@ -128,6 +139,7 @@ export const catalog: CatalogEntry[] = [
     id: "ripple",
     name: "Ripple",
     fileName: "ripple.tsx",
+    category: "Process",
     use: "For a signal.",
     snippet: `import { Ripple } from "./ripple";
 
@@ -138,6 +150,7 @@ export const catalog: CatalogEntry[] = [
     id: "sweep",
     name: "Sweep",
     fileName: "sweep.tsx",
+    category: "Process",
     use: "For a scan.",
     snippet: `import { Sweep } from "./sweep";
 
@@ -148,6 +161,7 @@ export const catalog: CatalogEntry[] = [
     id: "clock",
     name: "Clock",
     fileName: "clock.tsx",
+    category: "Process",
     use: "For a timed process.",
     snippet: `import { Clock } from "./clock";
 
@@ -158,6 +172,7 @@ export const catalog: CatalogEntry[] = [
     id: "ring",
     name: "Ring",
     fileName: "ring.tsx",
+    category: "Core",
     use: "For a primary load.",
     snippet: `import { Ring } from "./ring";
 
@@ -168,6 +183,7 @@ export const catalog: CatalogEntry[] = [
     id: "skeleton",
     name: "Skeleton",
     fileName: "skeleton.tsx",
+    category: "Core",
     use: "For content placeholders.",
     snippet: `import { Skeleton } from "./skeleton";
 
@@ -178,6 +194,7 @@ export const catalog: CatalogEntry[] = [
     id: "spokes",
     name: "Spokes",
     fileName: "spokes.tsx",
+    category: "Core",
     use: "For a system wait.",
     snippet: `import { Spokes } from "./spokes";
 
@@ -188,6 +205,7 @@ export const catalog: CatalogEntry[] = [
     id: "typing",
     name: "Typing",
     fileName: "typing.tsx",
+    category: "AI & Agents",
     use: "For chat or AI replies.",
     snippet: `import { Typing } from "./typing";
 
@@ -198,6 +216,7 @@ export const catalog: CatalogEntry[] = [
     id: "stream",
     name: "Stream",
     fileName: "stream.tsx",
+    category: "AI & Agents",
     use: "For streaming or generating text.",
     snippet: `import { Stream } from "./stream";
 
@@ -208,6 +227,7 @@ export const catalog: CatalogEntry[] = [
     id: "synapse",
     name: "Synapse",
     fileName: "synapse.tsx",
+    category: "AI & Agents",
     use: "For an agent reasoning through steps.",
     snippet: `import { Synapse } from "./synapse";
 
@@ -218,6 +238,7 @@ export const catalog: CatalogEntry[] = [
     id: "invoke",
     name: "Invoke",
     fileName: "invoke.tsx",
+    category: "AI & Agents",
     use: "For an agent tool call.",
     snippet: `import { Invoke } from "./invoke";
 
@@ -228,6 +249,7 @@ export const catalog: CatalogEntry[] = [
     id: "search",
     name: "Search",
     fileName: "search.tsx",
+    category: "AI & Agents",
     use: "For searching the web or sources.",
     snippet: `import { Search } from "./search";
 
@@ -238,6 +260,7 @@ export const catalog: CatalogEntry[] = [
     id: "read",
     name: "Read",
     fileName: "read.tsx",
+    category: "AI & Agents",
     use: "For reading or scanning a file.",
     snippet: `import { Read } from "./read";
 
@@ -248,6 +271,7 @@ export const catalog: CatalogEntry[] = [
     id: "terminal",
     name: "Terminal",
     fileName: "terminal.tsx",
+    category: "AI & Agents",
     use: "For running a command.",
     snippet: `import { Terminal } from "./terminal";
 
@@ -258,6 +282,7 @@ export const catalog: CatalogEntry[] = [
     id: "chomp",
     name: "Chomp",
     fileName: "chomp.tsx",
+    category: "Playful",
     use: "For a playful wait.",
     snippet: `import { Chomp } from "./chomp";
 
@@ -268,6 +293,7 @@ export const catalog: CatalogEntry[] = [
     id: "bike",
     name: "Bike",
     fileName: "bike.tsx",
+    category: "Playful",
     use: "For a journey.",
     snippet: `import { Bike } from "./bike";
 
@@ -278,6 +304,7 @@ export const catalog: CatalogEntry[] = [
     id: "cat",
     name: "Cat",
     fileName: "cat.tsx",
+    category: "Playful",
     use: "For a quiet wait.",
     snippet: `import { Cat } from "./cat";
 
@@ -288,6 +315,7 @@ export const catalog: CatalogEntry[] = [
     id: "coffee",
     name: "Coffee",
     fileName: "coffee.tsx",
+    category: "Playful",
     use: "For a longer build.",
     snippet: `import { Coffee } from "./coffee";
 
@@ -298,6 +326,7 @@ export const catalog: CatalogEntry[] = [
     id: "ghost",
     name: "Ghost",
     fileName: "ghost.tsx",
+    category: "Playful",
     use: "For a spooky wait.",
     snippet: `import { Ghost } from "./ghost";
 
@@ -308,6 +337,7 @@ export const catalog: CatalogEntry[] = [
     id: "hourglass",
     name: "Hourglass",
     fileName: "hourglass.tsx",
+    category: "Process",
     use: "For a countdown.",
     snippet: `import { Hourglass } from "./hourglass";
 
@@ -318,6 +348,7 @@ export const catalog: CatalogEntry[] = [
     id: "rocket",
     name: "Rocket",
     fileName: "rocket.tsx",
+    category: "Process",
     use: "For a launch or deploy.",
     snippet: `import { Rocket } from "./rocket";
 
@@ -328,6 +359,7 @@ export const catalog: CatalogEntry[] = [
     id: "ricochet",
     name: "Ricochet",
     fileName: "ricochet.tsx",
+    category: "Playful",
     use: "For an idle long wait.",
     snippet: `import { Ricochet } from "./ricochet";
 
@@ -338,6 +370,7 @@ export const catalog: CatalogEntry[] = [
     id: "shard",
     name: "Shard",
     fileName: "shard.tsx",
+    category: "AI & Agents",
     use: "For image generation or processing.",
     snippet: `import { Shard } from "./shard";
 
@@ -348,6 +381,7 @@ export const catalog: CatalogEntry[] = [
     id: "dollar",
     name: "Dollar",
     fileName: "dollar.tsx",
+    category: "Process",
     use: "For payments or billing.",
     snippet: `import { Dollar } from "./dollar";
 
@@ -358,6 +392,7 @@ export const catalog: CatalogEntry[] = [
     id: "rise",
     name: "Rise",
     fileName: "rise.tsx",
+    category: "Process",
     use: "For uploading or syncing.",
     snippet: `import { Rise } from "./rise";
 

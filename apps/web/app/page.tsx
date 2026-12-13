@@ -83,17 +83,17 @@ export default function Home() {
                 {catalog.length} React + SVG loaders · Zero dependencies
               </p>
               <h1 id="hero-title" className={styles.headline}>
-                Loaders.
+                Copy-paste React loaders.
                 <br />
-                Nothing else.
+                <span className={styles.headlineMuted}>No npm install.</span>
               </h1>
               <p className={styles.subtext}>
-                Self-contained React components you copy as a single file.
-                Color inherits automatically from surrounding text.
+                Pick any loader, copy its standalone <code>.tsx</code> file into
+                your project, and import it.
               </p>
               <div className={styles.actions}>
                 <a className={styles.cta} href="#catalog">
-                  Browse {catalog.length} loaders
+                  Browse all {catalog.length} loaders
                 </a>
                 <a
                   className={styles.starButton}

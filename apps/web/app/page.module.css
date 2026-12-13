@@ -88,19 +88,29 @@
 }
 
 .headline {
-  font-size: clamp(2.5rem, 4.2vw, 3.5rem);
+  font-size: clamp(2.25rem, 3.6vw, 3.2rem);
   font-weight: 500;
   letter-spacing: -0.045em;
   line-height: 1.06;
-  max-width: 12ch;
+  max-width: 22ch;
+}
+
+.headlineMuted {
+  color: var(--muted);
 }
 
 .subtext {
   margin-top: 1.15rem;
-  max-width: 38ch;
+  max-width: 42ch;
   color: var(--muted);
   font-size: 1.0625rem;
   line-height: 1.5;
+}
+
+.subtext code {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 0.875em;
+  color: var(--ink);
 }
 
 .actions {
@@ -274,29 +284,11 @@
   font: inherit;
 }
 
-.letters {
+.categoryFilters {
   display: flex;
-  gap: 0.1rem;
-  overflow-x: auto;
-}
-
-.letter {
-  flex: 0 0 auto;
-  width: 1.6rem;
-  height: 1.75rem;
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  color: var(--accent);
-  font-family: var(--font-geist-mono), ui-monospace, monospace;
-  font-size: 0.75rem;
-  cursor: pointer;
-}
-
-.letter:disabled {
-  color: rgb(22 22 22 / 32%);
-  cursor: default;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
 }
 
 .tileGrid {
@@ -332,6 +324,13 @@
 .tileName {
   font-size: 0.875rem;
   line-height: 1.2;
+}
+
+.tileFile {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 0.6875rem;
+  line-height: 1.2;
+  color: var(--muted);
 }
 
 .detail {
@@ -478,25 +477,63 @@
   color: var(--accent);
 }
 
+.inspectorStep {
+  display: grid;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+.inspectorStepHead {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.inspectorStepTitle {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--ink);
+  line-height: 1.35;
+}
+
+.inspectorStepTitle code,
+.inspectorStepHint code {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 0.9em;
+  color: var(--ink);
+}
+
+.inspectorStepHint {
+  color: var(--muted);
+  font-size: 0.75rem;
+  line-height: 1.35;
+}
+
 .fileActions {
-  display: flex;
-  align-items: stretch;
+  display: grid;
   gap: 0.5rem;
 }
 
+.secondaryActions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.secondaryAction,
 .sourceToggle {
   appearance: none;
-  flex: 0 0 auto;
-  min-width: 4.5rem;
-  min-height: 44px;
-  padding: 0 0.85rem;
-  border: 1px solid var(--ink);
+  min-width: 0;
+  min-height: 36px;
+  padding: 0 0.65rem;
+  border: 1px solid var(--line-strong);
   border-radius: 0;
   background: transparent;
   color: var(--ink);
   font-family: var(--font-geist-mono), ui-monospace, monospace;
-  font-size: 0.8125rem;
+  font-size: 0.75rem;
   font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
   cursor: pointer;
 }
 
@@ -880,11 +917,6 @@
     height: 36px;
   }
 
-  .letter {
-    width: 2rem;
-    height: 2.25rem;
-  }
-
   .chip {
     min-height: 36px;
     padding: 0 0.7rem;
@@ -914,9 +946,9 @@
   }
 
   .tile:hover,
-  .letter:not(:disabled):hover,
   .chip:hover,
   .copyInlineButton:hover,
+  .secondaryAction:hover,
   .sourceToggle:hover {
     background: rgb(22 22 22 / 6%);
   }
