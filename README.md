@@ -2,7 +2,9 @@
 
 **32 zero-dependency React + SVG/CSS loaders you copy as a single file.**
 
-No package to install, no runtime dependencies, and no CSS framework lock-in. Copy any loader file straight into your React project, import it, and style it with `color`, Tailwind `text-*` classes, or plain CSS.
+**[Browse Live Gallery →](https://justloaders.owaish.codes)** · **[Documentation →](https://justloaders.owaish.codes/docs)** · **[llms.txt →](https://justloaders.owaish.codes/llms.txt)**
+
+No package to install, no runtime dependencies, and no CSS framework lock-in. Pick any loader on **[justloaders.owaish.codes](https://justloaders.owaish.codes)**, copy its standalone `.tsx` file into your React project, and style it with `color`, Tailwind `text-*` classes, or plain CSS.
 
 ## Why Just Loaders
 
@@ -13,6 +15,14 @@ No package to install, no runtime dependencies, and no CSS framework lock-in. Co
 - **Playback speed control:** `speed` works like real playback speed (`1.5` is 1.5× faster, `0.5` is half speed), plus `paused` support.
 
 ## Usage
+
+Copy any loader from **[justloaders.owaish.codes](https://justloaders.owaish.codes)** or fetch a standalone file directly:
+
+```sh
+curl -fsSL https://justloaders.owaish.codes/raw/spinner.tsx -o spinner.tsx
+```
+
+Then import and render it:
 
 ```tsx
 import { Spinner } from "./spinner";
@@ -45,7 +55,7 @@ Every loader accepts the exact same `LoaderProps`:
 
 `Bars` · `Bike` · `Bloom` · `Cat` · `Chomp` · `Clock` · `Coffee` · `Comet` · `Dollar` · `Dots` · `Ghost` · `Grid` · `Hourglass` · `Invoke` · `Loop` · `Orbit` · `Read` · `Ricochet` · `Ring` · `Ripple` · `Rise` · `Rocket` · `Search` · `Shard` · `Skeleton` · `Spinner` · `Spokes` · `Stream` · `Sweep` · `Synapse` · `Terminal` · `Typing`
 
-Source files live in [`packages/ui/src/loaders/`](packages/ui/src/loaders).
+Source files live in [`packages/ui/src/loaders/`](packages/ui/src/loaders), with dedicated docs and live previews at [justloaders.owaish.codes/docs/loaders](https://justloaders.owaish.codes/docs/loaders). For AI coding assistants, see [`llms.txt`](https://justloaders.owaish.codes/llms.txt) and [`llms-full.txt`](https://justloaders.owaish.codes/llms-full.txt).
 
 ## Local Development
 
