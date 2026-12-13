@@ -1,5 +1,4 @@
 import type { ComponentType } from "react";
-import { Atom } from "@repo/ui/loaders/atom";
 import { Bars } from "@repo/ui/loaders/bars";
 import { Bike } from "@repo/ui/loaders/bike";
 import { Bloom } from "@repo/ui/loaders/bloom";
@@ -12,15 +11,17 @@ import { Dollar } from "@repo/ui/loaders/dollar";
 import { Dots } from "@repo/ui/loaders/dots";
 import { Ghost } from "@repo/ui/loaders/ghost";
 import { Grid } from "@repo/ui/loaders/grid";
-import { Helix } from "@repo/ui/loaders/helix";
 import { Hourglass } from "@repo/ui/loaders/hourglass";
+import { Invoke } from "@repo/ui/loaders/invoke";
 import { Loop } from "@repo/ui/loaders/loop";
 import { Orbit } from "@repo/ui/loaders/orbit";
+import { Read } from "@repo/ui/loaders/read";
 import { Ricochet } from "@repo/ui/loaders/ricochet";
 import { Ring } from "@repo/ui/loaders/ring";
 import { Ripple } from "@repo/ui/loaders/ripple";
 import { Rise } from "@repo/ui/loaders/rise";
 import { Rocket } from "@repo/ui/loaders/rocket";
+import { Search } from "@repo/ui/loaders/search";
 import { Shard } from "@repo/ui/loaders/shard";
 import { Skeleton } from "@repo/ui/loaders/skeleton";
 import { Spinner } from "@repo/ui/loaders/spinner";
@@ -28,9 +29,8 @@ import { Spokes } from "@repo/ui/loaders/spokes";
 import { Stream } from "@repo/ui/loaders/stream";
 import { Sweep } from "@repo/ui/loaders/sweep";
 import { Synapse } from "@repo/ui/loaders/synapse";
-import { Think } from "@repo/ui/loaders/think";
+import { Terminal } from "@repo/ui/loaders/terminal";
 import { Typing } from "@repo/ui/loaders/typing";
-import { Zigzag } from "@repo/ui/loaders/zigzag";
 import type { LoaderProps } from "@repo/ui/shared/types";
 
 export type CatalogEntry = {
@@ -85,16 +85,6 @@ export const catalog: CatalogEntry[] = [
     Component: Orbit,
   },
   {
-    id: "atom",
-    name: "Atom",
-    fileName: "atom.tsx",
-    use: "For a process that is running.",
-    snippet: `import { Atom } from "./atom";
-
-<Atom size={28} />`,
-    Component: Atom,
-  },
-  {
     id: "bloom",
     name: "Bloom",
     fileName: "bloom.tsx",
@@ -125,16 +115,6 @@ export const catalog: CatalogEntry[] = [
     Component: Grid,
   },
   {
-    id: "helix",
-    name: "Helix",
-    fileName: "helix.tsx",
-    use: "For a sync.",
-    snippet: `import { Helix } from "./helix";
-
-<Helix size={28} />`,
-    Component: Helix,
-  },
-  {
     id: "loop",
     name: "Loop",
     fileName: "loop.tsx",
@@ -163,16 +143,6 @@ export const catalog: CatalogEntry[] = [
 
 <Sweep size={28} />`,
     Component: Sweep,
-  },
-  {
-    id: "zigzag",
-    name: "Zigzag",
-    fileName: "zigzag.tsx",
-    use: "For a transfer.",
-    snippet: `import { Zigzag } from "./zigzag";
-
-<Zigzag size={32} />`,
-    Component: Zigzag,
   },
   {
     id: "clock",
@@ -245,14 +215,44 @@ export const catalog: CatalogEntry[] = [
     Component: Synapse,
   },
   {
-    id: "think",
-    name: "Think",
-    fileName: "think.tsx",
-    use: "For AI agent thinking.",
-    snippet: `import { Think } from "./think";
+    id: "invoke",
+    name: "Invoke",
+    fileName: "invoke.tsx",
+    use: "For an agent tool call.",
+    snippet: `import { Invoke } from "./invoke";
 
-<Think size={28} label="Thinking" />`,
-    Component: Think,
+<Invoke size={24} label="Running tool" />`,
+    Component: Invoke,
+  },
+  {
+    id: "search",
+    name: "Search",
+    fileName: "search.tsx",
+    use: "For searching the web or sources.",
+    snippet: `import { Search } from "./search";
+
+<Search size={24} label="Searching web" />`,
+    Component: Search,
+  },
+  {
+    id: "read",
+    name: "Read",
+    fileName: "read.tsx",
+    use: "For reading or scanning a file.",
+    snippet: `import { Read } from "./read";
+
+<Read size={24} label="Reading file" />`,
+    Component: Read,
+  },
+  {
+    id: "terminal",
+    name: "Terminal",
+    fileName: "terminal.tsx",
+    use: "For running a command.",
+    snippet: `import { Terminal } from "./terminal";
+
+<Terminal size={24} label="Running command" />`,
+    Component: Terminal,
   },
   {
     id: "chomp",

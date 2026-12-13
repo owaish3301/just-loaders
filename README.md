@@ -1,6 +1,6 @@
 # Just Loaders
 
-**34 zero-dependency React + SVG/CSS loaders you copy as a single file.**
+**32 zero-dependency React + SVG/CSS loaders you copy as a single file.**
 
 No package to install, no runtime dependencies, and no CSS framework lock-in. Copy any loader file straight into your React project, import it, and style it with `color`, Tailwind `text-*` classes, or plain CSS.
 
@@ -41,9 +41,9 @@ Every loader accepts the exact same `LoaderProps`:
 | `className` | `string` | — | Forwarded onto the root `role="status"` element. |
 | `style` | `CSSProperties` | — | Applied on the root element after the `--loader-*` CSS variables. |
 
-## Loaders (34)
+## Loaders (32)
 
-`Atom` · `Bars` · `Bike` · `Bloom` · `Bounce` · `Cat` · `Chomp` · `Clock` · `Coffee` · `Comet` · `Dash` · `Dollar` · `Dots` · `Flip` · `Ghost` · `Grid` · `Helix` · `Hourglass` · `Loop` · `Orbit` · `Ricochet` · `Ring` · `Ripple` · `Rise` · `Rocket` · `Shard` · `Skeleton` · `Spinner` · `Spokes` · `Square` · `Sweep` · `Typing` · `Wave` · `Zigzag`
+`Bars` · `Bike` · `Bloom` · `Cat` · `Chomp` · `Clock` · `Coffee` · `Comet` · `Dollar` · `Dots` · `Ghost` · `Grid` · `Hourglass` · `Invoke` · `Loop` · `Orbit` · `Read` · `Ricochet` · `Ring` · `Ripple` · `Rise` · `Rocket` · `Search` · `Shard` · `Skeleton` · `Spinner` · `Spokes` · `Stream` · `Sweep` · `Synapse` · `Terminal` · `Typing`
 
 Source files live in [`packages/ui/src/loaders/`](packages/ui/src/loaders).
 

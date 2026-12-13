@@ -1,16 +1,16 @@
 "use client";
 
-import { Atom } from "@repo/ui/loaders/atom";
 import { Comet } from "@repo/ui/loaders/comet";
-import { Helix } from "@repo/ui/loaders/helix";
+import { Dollar } from "@repo/ui/loaders/dollar";
 import { Spinner } from "@repo/ui/loaders/spinner";
+import { Synapse } from "@repo/ui/loaders/synapse";
 import styles from "./page.module.css";
 
 const SPECIMENS = [
   { id: "spinner", name: "Spinner", file: "spinner.tsx", Component: Spinner },
-  { id: "atom", name: "Atom", file: "atom.tsx", Component: Atom },
+  { id: "dollar", name: "Dollar", file: "dollar.tsx", Component: Dollar },
   { id: "comet", name: "Comet", file: "comet.tsx", Component: Comet },
-  { id: "helix", name: "Helix", file: "helix.tsx", Component: Helix },
+  { id: "synapse", name: "Synapse", file: "synapse.tsx", Component: Synapse },
 ] as const;
 
 export function HeroSpecimen() {
