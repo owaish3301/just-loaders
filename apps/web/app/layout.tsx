@@ -36,6 +36,9 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/",
   },
+  other: {
+    "scrolllaunch-verify": "df4bbf445dd450e02d0edeb411cb8cee",
+  },
   openGraph: {
     title: `${SITE_NAME} — 32 Copy-Paste React & SVG Loading Components`,
     description: DESCRIPTION,
